@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dentists on India's Dental Register</title>
+<meta name="description" content="About 405,000 dentists on the Dental Council of India's Indian Dentists Register: dentists per 10,000 people in each state against WHO figures, and the estimated share of women.">
+<style>
+:root {
+  color-scheme: light;
+  --bg: #fcfcfb; --fg: #0b0b0b; --muted: #52514e; --panel: #f3f2ee; --line: #e2e1dc; --border: #d6d5cf;
+  --pop: #ffffff; --pop-shadow: 0 4px 16px rgba(0,0,0,.10);
+  --axis: #b9b8b1; --grid: #e2e1dc; --chart-muted: #b4b3ac;
+  --s1: #2a78d6; --s2: #eb6834;
+  --seq-1: #cde2fb; --seq-2: #86b6ef; --seq-3: #3987e5; --seq-4: #1c5cab; --seq-5: #0d366b;
+  --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --cap: 0.8125rem; --r: 8px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #1a1a19; --fg: #f0efec; --muted: #c3c2b7; --panel: #242423; --line: #383835; --border: #45443f;
+    --pop: #2a2a28; --pop-shadow: 0 4px 16px rgba(0,0,0,.45);
+    --axis: #5c5b55; --grid: #383835; --chart-muted: #6e6d66;
+    --s1: #3987e5; --s2: #d95926;
+    --seq-1: #184f95; --seq-2: #256abf; --seq-3: #3987e5; --seq-4: #6da7ec; --seq-5: #b7d3f6;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #1a1a19; --fg: #f0efec; --muted: #c3c2b7; --panel: #242423; --line: #383835; --border: #45443f;
+  --pop: #2a2a28; --pop-shadow: 0 4px 16px rgba(0,0,0,.45);
+  --axis: #5c5b55; --grid: #383835; --chart-muted: #6e6d66;
+  --s1: #3987e5; --s2: #d95926;
+  --seq-1: #184f95; --seq-2: #256abf; --seq-3: #3987e5; --seq-4: #6da7ec; --seq-5: #b7d3f6;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--fg); }
+body { font-family: var(--sans); line-height: 1.5; }
+a { color: inherit; }
+.site { max-width: 1040px; margin: 0 auto; padding: 32px 16px 48px; display: flex; flex-direction: column; gap: 40px; }
+.head { display: flex; flex-direction: column; gap: 8px; }
+.head h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(1.8rem, 4vw, 2.5rem); margin: 0; text-wrap: balance; }
+.crumb { font-size: var(--cap); color: var(--muted); margin: 0; }
+.lede, .say { margin: 0; max-width: 72ch; line-height: 1.55; }
+.note { color: var(--muted); font-size: var(--cap); line-height: 1.5; max-width: 76ch; margin: 0; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 16px; }
+.tile { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: 16px; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.tile .v { font-family: var(--serif); font-size: 2rem; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.tile .l { color: var(--muted); font-size: var(--cap); line-height: 1.4; }
+section { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+h2 { font-size: 1.25rem; font-weight: 600; margin: 0; text-wrap: balance; }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: var(--cap); color: var(--muted); list-style: none; padding: 0; margin: 0; }
+.sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+.chart { position: relative; }
+.chart svg { display: block; overflow: visible; }
+.chart svg text { fill: var(--muted); font-size: var(--cap); font-family: var(--sans); }
+.chart svg text.val { fill: var(--fg); font-variant-numeric: tabular-nums; }
+.chart svg text.strong { fill: var(--fg); font-weight: 600; }
+.chart .domain { stroke: var(--axis); }
+.chart .tick line { stroke: var(--grid); }
+.chart .st { stroke: var(--bg); stroke-width: 0.75; }
+.chart .st.none { fill: var(--panel); stroke: var(--axis); stroke-dasharray: 2,2; }
+.chart .st.on { stroke: var(--fg); stroke-width: 1.5; }
+.tip { position: absolute; pointer-events: none; background: var(--pop); border: 1px solid var(--border); box-shadow: var(--pop-shadow); border-radius: var(--r); padding: 8px 10px; font-size: var(--cap); line-height: 1.5; white-space: nowrap; z-index: 5; }
+.tip .tt { font-weight: 600; margin-bottom: 2px; }
+.tip b { font-variant-numeric: tabular-nums; }
+.grid2 { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 40px; align-items: start; }
+@media (max-width: 760px) { .grid2 { grid-template-columns: minmax(0, 1fr); gap: 16px; } }
+.pick { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.pick label { font-size: var(--cap); color: var(--muted); }
+.pick select { font: inherit; color: var(--fg); background: var(--panel); border: 1px solid var(--border); border-radius: var(--r); padding: 6px 10px; min-height: 40px; max-width: 100%; }
+.pick select:focus-visible, .seg button:focus-visible { outline: 2px solid var(--fg); outline-offset: 1px; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; }
+.seg button { font: inherit; font-size: var(--cap); background: transparent; color: var(--muted); border: 0; padding: 6px 12px; min-height: 36px; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--panel); color: var(--fg); font-weight: 600; }
+.row { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; }
+details summary { cursor: pointer; font-weight: 600; }
+details ul { margin: 8px 0 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 4px; max-width: 76ch; line-height: 1.5; }
+table.data { border-collapse: collapse; font-size: var(--cap); width: 100%; font-variant-numeric: tabular-nums; }
+table.data th, table.data td { text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--line); }
+table.data th:first-child, table.data td:first-child { text-align: left; }
+.tablewrap { overflow-x: auto; }
+.foot { border-top: 1px solid var(--line); padding-top: 16px; color: var(--muted); font-size: var(--cap); display: flex; flex-direction: column; gap: 6px; }
+.fail { color: var(--muted); font-size: var(--cap); }
+@media (max-width: 520px) { .tile .v { font-size: 1.6rem; } .tip { white-space: normal; max-width: 240px; } .pick select { width: 100%; } }
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+</head>
+<body>
+<main class="site">
+  <header class="head">
+    <p class="crumb"><a href="../">Doctors dashboard</a> · Dentists</p>
+    <h1>Dentists on India's Dental Register</h1>
+    <p class="lede" id="lede">Loading…</p>
+  </header>
+
+  <div class="tiles" id="tiles"></div>
+
+  <section>
+    <h2>Dentists per 10,000 people, by state</h2>
+    <p class="say" id="map-say"></p>
+    <ul class="legend" id="map-legend" aria-label="Legend"></ul>
+    <div class="grid2">
+      <div class="chart" id="map"></div>
+      <div class="chart" id="state-bars"></div>
+    </div>
+    <p class="note">Dentists on each State Dental Council's list divided by the state's projected population on 1 July 2026. A council's list shows where dentists registered, which is usually but not always where they work. It never removes dentists who have retired, emigrated or died, and a dentist registered in two states counts in both. Jammu &amp; Kashmir's council covers Ladakh too. Andhra Pradesh's council registered dentists across undivided Andhra Pradesh until Telangana was formed in 2014, so Andhra Pradesh's figure is too high and Telangana's too low. Point at or tap a state for details.</p>
+  </section>
+
+  <section>
+    <h2>Next to India and the world</h2>
+    <p class="say" id="world-say"></p>
+    <ul class="legend" aria-label="Legend">
+      <li><span class="sw" style="background: var(--s1)"></span>Dental register, 2026</li>
+      <li><span class="sw" style="background: var(--chart-muted)"></span>WHO, latest year</li>
+    </ul>
+    <div class="chart" id="world-bars"></div>
+    <p class="note">WHO figures are its "Dentists (per 10,000)" indicator (HWF_0010) from the National Health Workforce Accounts, for the latest year WHO has for each place, shown in brackets. Countries count dentists in slightly different ways, so treat these as rough comparisons.</p>
+  </section>
+
+  <section>
+    <h2>Most dentists are now women</h2>
+    <p class="say" id="gender-say"></p>
+    <ul class="legend" aria-label="Legend">
+      <li><span class="sw" style="background: var(--s1)"></span>Women</li>
+      <li><span class="sw" style="background: var(--s2)"></span>Men</li>
+      <li><span class="sw" style="background: var(--chart-muted)"></span>Unknown</li>
+    </ul>
+    <div class="chart" id="gender-bars"></div>
+    <p class="note">The register has no gender field. Gender is estimated from first names, using the same name list as the doctors dashboard; for Punjabi names used by both sexes, Kaur counts as a woman and Singh as a man. "Unknown" is a name that couldn't be placed: many names from the north-east are. States with fewer than 1,000 dentists are left out. Sorted by the share of women among dentists whose gender could be estimated.</p>
+  </section>
+
+  <section>
+    <h2>Women's share has risen down the register</h2>
+    <p class="say" id="order-say"></p>
+    <div class="row">
+      <div class="pick"><label for="order-pick">Council</label><select id="order-pick"></select></div>
+      <ul class="legend" aria-label="Legend">
+        <li><span class="sw" style="background: var(--s1)"></span>Women</li>
+        <li><span class="sw" style="background: var(--s2)"></span>Men</li>
+        <li><span class="sw" style="background: var(--chart-muted)"></span>Unknown</li>
+      </ul>
+    </div>
+    <div class="chart" id="order-chart"></div>
+    <p class="note">The register gives no registration dates, but each council's list runs in order of registration number, earliest first. Each column is one tenth of the list. "All councils" adds up the same tenth of every council with at least 1,000 dentists, so it mixes different years across states.</p>
+  </section>
+
+  <section>
+    <h2>The numbers</h2>
+    <div class="tablewrap" id="table"></div>
+  </section>
+
+  <section>
+    <details>
+      <summary>About the data</summary>
+      <ul>
+        <li>Source: the Indian Dentists Register on the Dental Council of India's website, which collects the lists of the State Dental Councils (and the dental registration tribunals of Mizoram, Sikkim and Uttarakhand), downloaded in November 2026. For each dentist it gives only a name, a registration number and the council: no date, address, qualification or gender.</li>
+        <li>The national list repeats some entries; 1,084 repeats of the same name and registration number are counted once. Most are one block of 905 Kerala entries that appears twice.</li>
+        <li>Each council sends its own list, and some lists look incomplete: Odisha (about 2,000) and Jharkhand (about 2,000) are low for states of their size.</li>
+        <li>The register doesn't show who is still practising: dentists who have retired, emigrated or died stay on it, and a dentist registered with two councils appears twice.</li>
+        <li>Populations: projections for 1 July 2026 from the Report of the Technical Group on Population Projections (National Commission on Population, 2020).</li>
+        <li>Only totals are published here. The tables behind the charts are in the <a href="https://github.com/nethahussain/india-doctors-dashboard/tree/main/dentists/data">data folder</a>.</li>
+      </ul>
+    </details>
+  </section>
+
+  <footer class="foot">
+    <span>Source: <a href="https://dciindia.gov.in/DentistDetails.aspx">Dental Council of India, Indian Dentists Register</a>, downloaded November 2026; dentist density for India, the world and other countries from the <a href="https://www.who.int/data/gho/data/indicators/indicator-details/GHO/dentists-(per-10-000-population)">WHO</a>.</span>
+    <span>See also the <a href="../">dashboard of doctors on India's medical register</a>.</span>
+    <span>Visits are counted with <a href="https://www.goatcounter.com/">GoatCounter</a>, which sets no cookies and keeps no personal data.</span>
+    <span>Created by Netha Hussain. Coding done with Claude Opus 5.5.</span>
+  </footer>
+</main>
+
+<script>
+const fmt = d3.format(','), f1 = d3.format('.1f'), pct = d3.format('.0%');
+const CUTS = [1, 2, 4, 8], CUT_LABELS = ['Under 1', '1–2', '2–4', '4–8', '8 or more'];
+const seq = (v) => 'var(--seq-' + (1 + d3.bisectRight(CUTS, v)) + ')';
+const SEX = [{ key: 'Female', label: 'Women', color: 'var(--s1)' }, { key: 'Male', label: 'Men', color: 'var(--s2)' }, { key: 'Unknown', label: 'Unknown', color: 'var(--chart-muted)' }];
+let D = null;
+
+function tipAt(tip, el, ev) {
+  const b = el.getBoundingClientRect(), t = tip.node().getBoundingClientRect();
+  let x = ev.clientX - b.left + 14, y = ev.clientY - b.top + 14;
+  if (x + t.width > b.width) x = Math.max(0, ev.clientX - b.left - t.width - 14);
+  tip.style('left', x + 'px').style('top', y + 'px');
+}
+function fillTip(tip, title, lines) {
+  tip.attr('hidden', null).html('');
+  tip.append('div').attr('class', 'tt').text(title);
+  for (const l of lines) {
+    const d = tip.append('div');
+    if (l.color) d.append('span').attr('class', 'sw').style('background', l.color);
+    d.append('span').text(l.text + ' ');
+    d.append('b').text(l.value);
+  }
+}
+
+// Horizontal bars; parts stack in series order.
+function hbars(el, rows, o) {
+  el.replaceChildren();
+  const W = Math.max(280, el.clientWidth), rowH = o.rowH || 24, f = o.fmt || fmt;
+  const probe = d3.select(el).append('svg').attr('width', 0).attr('height', 0);
+  let lw = 0, vw = 0;
+  for (const r of rows) {
+    lw = Math.max(lw, probe.append('text').text(r.label).node().getComputedTextLength());
+    vw = Math.max(vw, probe.append('text').text(r.valText || f(r.total)).node().getComputedTextLength());
+  }
+  probe.remove();
+  const m = { t: 4, b: o.axis ? 24 : 4, l: Math.min(Math.ceil(lw) + 10, Math.round(W * 0.45)), r: Math.ceil(vw) + 10 };
+  const H = m.t + m.b + rowH * rows.length;
+  const x = d3.scaleLinear().domain([0, o.max || d3.max(rows, (r) => r.total) || 1]).range([m.l, W - m.r]);
+  const y = d3.scaleBand().domain(rows.map((r) => r.label)).range([m.t, H - m.b]).paddingInner(0.25);
+  const svg = d3.select(el).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img').attr('aria-label', o.aria);
+  if (o.axis) svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(Math.max(2, Math.floor(W / 120)), o.axis).tickSizeOuter(0));
+  svg.append('g').selectAll('text').data(rows).join('text').attr('x', m.l - 6).attr('y', (r) => y(r.label) + y.bandwidth() / 2).attr('dy', '0.32em')
+    .attr('text-anchor', 'end').attr('class', (r) => (r.strong ? 'strong' : null)).text((r) => r.label)
+    .each(function (r) { let t = r.label; while (t.length > 4 && this.getComputedTextLength() > m.l - 8) { t = t.slice(0, -1); this.textContent = t.trimEnd() + '…'; } });
+  const g = svg.append('g');
+  for (const r of rows) {
+    let x0 = 0;
+    for (const s of o.series) {
+      const v = r.parts[s.key] || 0;
+      if (!v) continue;
+      const w = x(x0 + v) - x(x0);
+      g.append('rect').attr('x', x(x0)).attr('y', y(r.label)).attr('height', y.bandwidth()).attr('width', Math.max(0, w - (w > 3 ? 2 : 0)))
+        .attr('rx', 2).style('fill', r.color || s.color);
+      x0 += v;
+    }
+    if (!o.noValues) g.append('text').attr('class', 'val').attr('x', x(r.total) + 6).attr('y', y(r.label) + y.bandwidth() / 2).attr('dy', '0.32em').text(r.valText || f(r.total));
+  }
+  const tip = d3.select(el).append('div').attr('class', 'tip').attr('hidden', '');
+  svg.append('g').selectAll('rect').data(rows).join('rect').attr('x', 0).attr('width', W)
+    .attr('y', (r) => y(r.label) - (y.step() - y.bandwidth()) / 2).attr('height', y.step()).attr('fill', 'transparent')
+    .on('pointerenter pointermove', function (ev, r) { fillTip(tip, r.title || r.label, r.tip); tipAt(tip, el, ev); })
+    .on('pointerleave', (ev) => { if (ev.pointerType !== 'touch') tip.attr('hidden', ''); });
+}
+
+function tiles() {
+  const IN = D.councils.find((r) => r.code === 'IN');
+  const known = IN.Female + IN.Male;
+  const world = D.who.find((r) => r.place === 'World'), india = D.who.find((r) => r.place === 'India');
+  const t = [
+    [fmt(IN.registrations), 'Dentists on the register, all 32 councils'],
+    [f1(IN.per_10k), 'Dentists per 10,000 people in 2026 (WHO: ' + f1(world.per_10k) + ' for the world)'],
+    [pct(IN.Female / known), 'Estimated share of women, among dentists whose gender could be estimated'],
+    [Math.round(100 * IN.registrations / D.doctors), 'Dentists for every 100 registrations on the medical register'],
+  ];
+  d3.select('#tiles').selectAll('div').data(t).join('div').attr('class', 'tile').html('')
+    .call((s) => { s.append('div').attr('class', 'v').text((d) => d[0]); s.append('div').attr('class', 'l').text((d) => d[1]); });
+  document.getElementById('lede').textContent = 'The Dental Council of India keeps a national list of the dentists registered with each state’s dental council. It lists ' +
+    fmt(IN.registrations) + ' dentists, about ' + f1(IN.per_10k) + ' for every 10,000 people, a little above WHO’s figure for India (' + f1(india.per_10k) +
+    ', ' + india.year + ') and below the world’s (' + f1(world.per_10k) + '). The list gives only a name, a registration number and the council, so this page shows where dentists are registered and, from first names, roughly how many are women.';
+}
+
+function map() {
+  const el = document.getElementById('map');
+  el.replaceChildren();
+  const by = new Map(D.states.map((r) => [r.state, r]));
+  const W = Math.max(260, el.clientWidth), pad = 4;
+  const proj = d3.geoMercator().fitWidth(W - 2 * pad, D.geo);
+  const path0 = d3.geoPath(proj), b = path0.bounds(D.geo);
+  const H = Math.ceil(b[1][1] - b[0][1]) + 2 * pad;
+  proj.fitExtent([[pad, pad], [W - pad, H - pad]], D.geo);
+  const path = d3.geoPath(proj);
+  const svg = d3.select(el).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img')
+    .attr('aria-label', 'Map of India with each state shaded by dentists per 10,000 people. The south and north-west are darkest; the east and centre lightest.');
+  const tip = d3.select(el).append('div').attr('class', 'tip').attr('hidden', '');
+  svg.append('g').selectAll('path').data(D.geo.features).join('path').attr('d', path)
+    .attr('class', (f) => 'st' + (by.has(f.properties.name) ? '' : ' none'))
+    .style('fill', (f) => (by.has(f.properties.name) ? seq(by.get(f.properties.name).per_10k) : null))
+    .on('pointerenter pointermove', function (ev, f) {
+      d3.select(this).classed('on', true).raise();
+      const r = by.get(f.properties.name);
+      fillTip(tip, f.properties.name, r ? [{ text: 'Dentists per 10,000 people', value: f1(r.per_10k), color: seq(r.per_10k) }, { text: 'Dentists on the register', value: fmt(r.registrations) }]
+        : [{ text: 'No dental council of its own', value: '' }]);
+      tipAt(tip, el, ev);
+    })
+    .on('pointerleave', function (ev) { d3.select(this).classed('on', false); if (ev.pointerType !== 'touch') tip.attr('hidden', ''); });
+  d3.select('#map-legend').selectAll('li').data(CUT_LABELS).join('li').html('')
+    .call((s) => { s.append('span').attr('class', 'sw').style('background', (d, i) => 'var(--seq-' + (i + 1) + ')'); s.append('span').text((d) => d); });
+  const top = D.states.slice().sort((a, b) => b.per_10k - a.per_10k);
+  const bigTop = top.filter((r) => r.population_2026 >= 20e6);
+  const list = (rs) => rs.map((r) => r.state + ' (' + f1(r.per_10k) + ')').join(', ').replace(/, ([^,]*)$/, ' and $1');
+  document.getElementById('map-say').textContent = 'Among the larger states, ' + list(bigTop.slice(0, 3)) +
+    ' have the most dentists per person. ' + list(bigTop.slice(-3).reverse()) +
+    ' have the fewest, under one for every 10,000 people, though the lists of Odisha and Jharkhand look incomplete. Small places with dental colleges, such as Chandigarh (' + f1(by.get('Chandigarh').per_10k) + ') and Goa (' + f1(by.get('Goa').per_10k) + '), rank high.';
+  const IN = D.councils.find((r) => r.code === 'IN');
+  hbars(document.getElementById('state-bars'), [...top, { ...IN, state: 'India, all councils' }].sort((a, b) => b.per_10k - a.per_10k).map((r) => ({
+    label: r.state, total: r.per_10k, parts: { v: r.per_10k }, strong: r.code === 'IN', color: r.code === 'IN' ? 'var(--fg)' : seq(r.per_10k),
+    tip: [{ text: 'Per 10,000 people', value: f1(r.per_10k) }, { text: 'Dentists', value: fmt(r.registrations) }, { text: 'Population 2026', value: d3.format('.3s')(r.population_2026).replace('M', ' million').replace('G', ' billion') }],
+  })), { series: [{ key: 'v', color: 'var(--s1)' }], fmt: f1, rowH: 20, aria: 'Bars of dentists per 10,000 people for each state council, highest first, with the all-India figure.' });
+}
+
+function world() {
+  const IN = D.councils.find((r) => r.code === 'IN');
+  const by = new Map(D.states.map((r) => [r.state, r]));
+  const rows = D.who.map((r) => ({ label: r.place + ' (' + r.year + ')', total: r.per_10k, parts: { w: r.per_10k }, color: 'var(--chart-muted)', strong: r.place === 'World' || r.place === 'India',
+    tip: [{ text: 'WHO, ' + r.year, value: f1(r.per_10k) }] }));
+  for (const [lab, r, strong] of [['India, dental register', IN, true], ['Kerala, register', by.get('Kerala')], ['Karnataka, register', by.get('Karnataka')], ['Bihar, register', by.get('Bihar')]])
+    rows.push({ label: lab, total: r.per_10k, parts: { w: r.per_10k }, color: 'var(--s1)', strong, tip: [{ text: 'Dental register, 2026', value: f1(r.per_10k) }] });
+  rows.sort((a, b) => b.total - a.total);
+  hbars(document.getElementById('world-bars'), rows, { series: [{ key: 'w' }], fmt: f1, aria: 'Bars of dentists per 10,000 people: WHO figures for the world, regions and countries, and India and three states from the dental register.' });
+  const w = D.who.find((r) => r.place === 'World'), i = D.who.find((r) => r.place === 'India');
+  document.getElementById('world-say').textContent = 'WHO counts ' + f1(i.per_10k) + ' dentists per 10,000 people in India (' + i.year + '), against ' + f1(w.per_10k) +
+    ' for the world. The register’s ' + f1(IN.per_10k) + ' is a little higher, as a register that never drops anyone would be. The states range widely: Kerala, at ' +
+    f1(by.get('Kerala').per_10k) + ', has more dentists per person than the United States or the United Kingdom, while Bihar, at ' + f1(by.get('Bihar').per_10k) + ', has fewer than Nepal or Pakistan.';
+}
+
+function gender() {
+  const rows = D.states.filter((r) => r.registrations >= 1000).map((r) => ({ ...r, share: r.Female / (r.Female + r.Male) })).sort((a, b) => b.share - a.share);
+  const IN = D.councils.find((r) => r.code === 'IN');
+  const all = [...rows, { ...IN, state: 'India, all councils', share: IN.Female / (IN.Female + IN.Male) }].sort((a, b) => b.share - a.share);
+  hbars(document.getElementById('gender-bars'), all.map((r) => ({
+    label: r.state, total: 1, valText: pct(r.share) + ' women', strong: r.code === 'IN',
+    parts: { Female: r.Female / r.registrations, Male: r.Male / r.registrations, Unknown: r.Unknown / r.registrations },
+    tip: [{ text: 'Women', value: fmt(r.Female), color: 'var(--s1)' }, { text: 'Men', value: fmt(r.Male), color: 'var(--s2)' }, { text: 'Unknown', value: fmt(r.Unknown), color: 'var(--chart-muted)' },
+      { text: 'Women, of those known', value: pct(r.share) }],
+  })), { series: SEX, rowH: 20, aria: 'Stacked bars for each state of the estimated share of women, men and unknown among registered dentists, sorted by the share of women.' });
+  const men = rows.filter((r) => r.share < 0.5).map((r) => r.state.replace(' and Ladakh', ''));
+  document.getElementById('gender-say').textContent = 'Among dentists whose gender could be estimated, ' + pct(IN.Female / (IN.Female + IN.Male)) +
+    ' are women. In ' + (rows.length - men.length) + ' of the ' + rows.length + ' states with at least 1,000 dentists, women are the majority' +
+    (men.length ? '; the exceptions are ' + men.join(', ').replace(/, ([^,]*)$/, ' and $1') + '. More than half of all dentists registered recently are women.' : '.');
+}
+
+function orderChart() {
+  const sel = document.getElementById('order-pick');
+  const code = sel.value;
+  const el = document.getElementById('order-chart');
+  el.replaceChildren();
+  const rows = d3.range(1, 11).map((t) => {
+    const rs = D.order.filter((r) => r.tenth === t && (code === 'ALL' || r.code === code));
+    const o = { tenth: t, Female: d3.sum(rs, (r) => r.Female), Male: d3.sum(rs, (r) => r.Male), Unknown: d3.sum(rs, (r) => r.Unknown) };
+    o.total = o.Female + o.Male + o.Unknown; return o;
+  });
+  const W = Math.max(280, el.clientWidth), H = 260, m = { t: 8, r: 8, b: 40, l: 40 };
+  const x = d3.scaleBand().domain(rows.map((r) => r.tenth)).range([m.l, W - m.r]).paddingInner(0.2);
+  const y = d3.scaleLinear().domain([0, 1]).range([H - m.b, m.t]);
+  const svg = d3.select(el).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img')
+    .attr('aria-label', 'Columns for each tenth of the council list, earliest first, split into estimated women, men and unknown.');
+  svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5, '%').tickSize(-(W - m.l - m.r))).call((g) => g.select('.domain').remove());
+  svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).tickSizeOuter(0));
+  svg.append('text').attr('x', m.l).attr('y', H - 4).text('← Earliest registrations');
+  svg.append('text').attr('x', W - m.r).attr('y', H - 4).attr('text-anchor', 'end').text('Latest →');
+  const tip = d3.select(el).append('div').attr('class', 'tip').attr('hidden', '');
+  for (const r of rows) {
+    let y0 = 0;
+    for (const s of SEX) {
+      const v = r[s.key] / r.total;
+      const top = y(y0 + v), h = y(y0) - top;
+      svg.append('rect').attr('x', x(r.tenth)).attr('width', x.bandwidth()).attr('y', top).attr('height', Math.max(0, h - (h > 3 ? 2 : 0))).attr('rx', 2).style('fill', s.color);
+      y0 += v;
+    }
+    svg.append('text').attr('class', 'val').attr('x', x(r.tenth) + x.bandwidth() / 2).attr('y', y(r.Female / r.total) - 6).attr('text-anchor', 'middle')
+      .text(r.tenth === 1 || r.tenth === 10 ? pct(r.Female / (r.Female + r.Male)) : '');
+    svg.append('rect').attr('x', x(r.tenth) - x.step() * 0.1).attr('width', x.step()).attr('y', m.t).attr('height', H - m.b - m.t).attr('fill', 'transparent')
+      .on('pointerenter pointermove', (ev) => { fillTip(tip, 'Tenth ' + r.tenth + ' of the list', [{ text: 'Women', value: fmt(r.Female), color: 'var(--s1)' }, { text: 'Men', value: fmt(r.Male), color: 'var(--s2)' },
+        { text: 'Unknown', value: fmt(r.Unknown), color: 'var(--chart-muted)' }, { text: 'Women, of those known', value: pct(r.Female / (r.Female + r.Male)) }]); tipAt(tip, el, ev); })
+      .on('pointerleave', (ev) => { if (ev.pointerType !== 'touch') tip.attr('hidden', ''); });
+  }
+  const a = rows[0], z = rows[9], name = code === 'ALL' ? 'Across the councils' : 'In ' + sel.options[sel.selectedIndex].text;
+  document.getElementById('order-say').textContent = name + ', women were ' + pct(a.Female / (a.Female + a.Male)) + ' of the earliest tenth of registrations (of those whose gender could be estimated) and ' +
+    pct(z.Female / (z.Female + z.Male)) + ' of the latest tenth. The labels show those two shares.';
+}
+
+function table() {
+  const rows = D.councils.slice().sort((a, b) => (a.code === 'IN') - (b.code === 'IN') || b.registrations - a.registrations);
+  const t = d3.select('#table').html('').append('table').attr('class', 'data');
+  t.append('thead').append('tr').selectAll('th').data(['Council', 'Dentists', 'Per 10,000 people', 'Women, est.', 'Men, est.', 'Unknown', 'Repeats dropped']).join('th').text((d) => d);
+  t.append('tbody').selectAll('tr').data(rows).join('tr').html('')
+    .call((tr) => tr.selectAll('td').data((r) => [r.code === 'IN' ? 'India, all councils' : r.council, fmt(r.registrations), f1(r.per_10k), fmt(r.Female), fmt(r.Male), fmt(r.Unknown), fmt(r.repeated)]).join('td').text((d) => d))
+    .style('font-weight', (r) => (r.code === 'IN' ? 600 : null));
+}
+
+function drawAll() { if (!D) return; tiles(); map(); world(); gender(); orderChart(); table(); }
+
+Promise.all([d3.csv('data/councils.csv', d3.autoType), d3.csv('data/order.csv', d3.autoType), d3.csv('data/who.csv', d3.autoType), d3.json('data/india_states.json'), d3.csv('data/doctors_total.csv', d3.autoType)])
+  .then(([councils, order, who, geo, doc]) => {
+    D = { councils, order, who, geo, states: councils.filter((r) => r.code !== 'IN'), doctors: doc[0].registrations };
+    const sel = document.getElementById('order-pick');
+    const opts = [['ALL', 'All councils'], ...D.states.filter((r) => order.some((o) => o.code === r.code)).sort((a, b) => a.state.localeCompare(b.state)).map((r) => [r.code, r.state])];
+    for (const [v, t] of opts) sel.append(new Option(t, v));
+    sel.addEventListener('change', orderChart);
+    drawAll();
+  })
+  .catch((e) => { console.error(e); document.getElementById('lede').textContent = 'The data could not be loaded.'; });
+let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(drawAll, 150); });
+</script>
+<script data-goatcounter="https://nethahussain.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
