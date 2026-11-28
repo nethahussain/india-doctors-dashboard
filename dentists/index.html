@@ -246,7 +246,7 @@ function tiles() {
     [fmt(IN.registrations), 'Dentists on the register, all 32 councils'],
     [f1(IN.per_10k), 'Dentists per 10,000 people in 2026 (WHO: ' + f1(world.per_10k) + ' for the world)'],
     [pct(IN.Female / known), 'Estimated share of women, among dentists whose gender could be estimated'],
-    [Math.round(100 * IN.registrations / D.doctors), 'Dentists for every 100 registrations on the medical register'],
+    [Math.round(100 * IN.registrations / D.doctors), 'Dentists for every 100 registrations on the medical (modern medicine) register'],
   ];
   d3.select('#tiles').selectAll('.tile').data(t).join('div').attr('class', 'tile').html('')
     .call((s) => { s.append('div').attr('class', 'v').text((d) => d[0]); s.append('div').attr('class', 'l').text((d) => d[1]); });
