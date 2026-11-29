@@ -13,6 +13,7 @@
   --axis: #b9b8b1; --grid: #e2e1dc; --chart-muted: #b4b3ac;
   --s1: #2a78d6; --s2: #eb6834;
   --seq-1: #cde2fb; --seq-2: #86b6ef; --seq-3: #3987e5; --seq-4: #1c5cab; --seq-5: #0d366b;
+  --warn-bg: #fdf3dc; --warn-line: #f0d48f; --warn-ink: #9a6400;
   --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
   --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --cap: 0.8125rem; --r: 8px;
@@ -24,6 +25,7 @@
     --pop: #2a2a28; --pop-shadow: 0 4px 16px rgba(0,0,0,.45);
     --axis: #5c5b55; --grid: #383835; --chart-muted: #6e6d66;
     --s1: #3987e5; --s2: #d95926;
+    --warn-bg: #33290f; --warn-line: #6b5419; --warn-ink: #f0c25a;
     --seq-1: #184f95; --seq-2: #256abf; --seq-3: #3987e5; --seq-4: #6da7ec; --seq-5: #b7d3f6;
   }
 }
@@ -33,6 +35,7 @@
   --pop: #2a2a28; --pop-shadow: 0 4px 16px rgba(0,0,0,.45);
   --axis: #5c5b55; --grid: #383835; --chart-muted: #6e6d66;
   --s1: #3987e5; --s2: #d95926;
+  --warn-bg: #33290f; --warn-line: #6b5419; --warn-ink: #f0c25a;
   --seq-1: #184f95; --seq-2: #256abf; --seq-3: #3987e5; --seq-4: #6da7ec; --seq-5: #b7d3f6;
 }
 * { box-sizing: border-box; }
@@ -44,6 +47,10 @@ a { color: inherit; }
 .head h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(1.8rem, 4vw, 2.5rem); margin: 0; text-wrap: balance; }
 .crumb { font-size: var(--cap); color: var(--muted); margin: 0; }
 .lede, .say { margin: 0; max-width: 72ch; line-height: 1.55; }
+.warn { display: flex; gap: 10px; align-items: flex-start; max-width: 76ch; margin: 0; padding: 10px 14px; border-radius: var(--r);
+  background: var(--warn-bg); border: 1px solid var(--warn-line); font-size: var(--cap); line-height: 1.5; }
+.warn svg { flex: none; width: 18px; height: 18px; margin-top: 1px; color: var(--warn-ink); }
+.warn b { font-weight: 600; }
 .note { color: var(--muted); font-size: var(--cap); line-height: 1.5; max-width: 76ch; margin: 0; }
 .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 16px; }
 .tile { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: 16px; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
@@ -100,6 +107,7 @@ table.data th:first-child, table.data td:first-child { text-align: left; }
 
   <section>
     <h2>Dentists per 10,000 people, by state</h2>
+    <p class="warn" role="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg><span><b>Registrations, not practising dentists.</b> This is the register, not a list of dentists who are working today. It never removes dentists who have retired, emigrated or died, and counts a dentist registered in two states twice, so these numbers overstate how many dentists are practising.</span></p>
     <p class="say" id="map-say"></p>
     <ul class="legend" id="map-legend" aria-label="Legend"></ul>
     <div class="grid2">
@@ -111,6 +119,7 @@ table.data th:first-child, table.data td:first-child { text-align: left; }
 
   <section>
     <h2>Next to India and the world</h2>
+    <p class="warn" role="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg><span><b>Registrations, not practising dentists.</b> This is the register, not a list of dentists who are working today. It never removes dentists who have retired, emigrated or died, and counts a dentist registered in two states twice, so the register's figures overstate how many dentists are practising, and run higher than WHO's.</span></p>
     <p class="say" id="world-say"></p>
     <ul class="legend" aria-label="Legend">
       <li><span class="sw" style="background: var(--s1)"></span>Dental register, 2026</li>
@@ -149,6 +158,7 @@ table.data th:first-child, table.data td:first-child { text-align: left; }
 
   <section>
     <h2>The numbers</h2>
+    <p class="warn" role="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg><span><b>Registrations, not practising dentists.</b> These counts include dentists who have retired, emigrated or died, and dentists registered in two states, so they overstate the number working today.</span></p>
     <div class="tablewrap" id="table"></div>
   </section>
 
