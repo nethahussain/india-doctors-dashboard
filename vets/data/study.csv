@@ -1,0 +1,307 @@
+state,studied_in,entries
+Andaman & Nicobar Islands,Not identified,7
+Andhra Pradesh,Andhra Pradesh,3469
+Andhra Pradesh,Not identified,2001
+Andhra Pradesh,Maharashtra,67
+Andhra Pradesh,Telangana,42
+Andhra Pradesh,Puducherry,41
+Andhra Pradesh,Karnataka,40
+Andhra Pradesh,Madhya Pradesh,40
+Andhra Pradesh,Tamil Nadu,33
+Andhra Pradesh,Rajasthan,21
+Andhra Pradesh,Odisha,18
+Andhra Pradesh,Assam,12
+Andhra Pradesh,Punjab,9
+Andhra Pradesh,Bihar,8
+Andhra Pradesh,Kerala,8
+Andhra Pradesh,Gujarat,8
+Andhra Pradesh,Haryana,7
+Andhra Pradesh,Uttarakhand,5
+Arunachal Pradesh,Assam,36
+Arunachal Pradesh,Mizoram,35
+Arunachal Pradesh,Not identified,6
+Assam,Assam,790
+Assam,Not identified,308
+Bihar,Not identified,2228
+Bihar,Bihar,489
+Bihar,Jharkhand,100
+Bihar,Gujarat,67
+Bihar,Maharashtra,62
+Bihar,Andhra Pradesh,37
+Bihar,Uttarakhand,32
+Bihar,Uttar Pradesh,27
+Bihar,Tamil Nadu,24
+Bihar,Karnataka,21
+Bihar,Madhya Pradesh,18
+Bihar,Odisha,18
+Bihar,Chhattisgarh,14
+Bihar,Kerala,13
+Bihar,Assam,11
+Bihar,West Bengal,9
+Bihar,Haryana,7
+Chhattisgarh,Chhattisgarh,493
+Chhattisgarh,Not identified,143
+Chhattisgarh,Madhya Pradesh,61
+Chhattisgarh,Tamil Nadu,5
+Chhattisgarh,Maharashtra,5
+Delhi,Not identified,281
+Delhi,Haryana,84
+Delhi,Uttarakhand,54
+Delhi,Punjab,39
+Delhi,Madhya Pradesh,34
+Delhi,Gujarat,27
+Delhi,Rajasthan,24
+Delhi,Maharashtra,21
+Delhi,Uttar Pradesh,17
+Delhi,Tamil Nadu,17
+Delhi,Andhra Pradesh,14
+Delhi,Jammu & Kashmir,11
+Delhi,Himachal Pradesh,10
+Delhi,Karnataka,9
+Delhi,Assam,9
+Delhi,West Bengal,7
+Goa,Not identified,58
+Goa,Maharashtra,44
+Goa,Puducherry,21
+Goa,Karnataka,5
+Goa,Gujarat,5
+Gujarat,Gujarat,3326
+Gujarat,Not identified,670
+Gujarat,Maharashtra,90
+Gujarat,Rajasthan,68
+Gujarat,Madhya Pradesh,49
+Gujarat,Uttar Pradesh,31
+Gujarat,Uttarakhand,25
+Gujarat,Assam,16
+Gujarat,Andhra Pradesh,14
+Gujarat,Chhattisgarh,10
+Gujarat,Karnataka,8
+Gujarat,Puducherry,8
+Gujarat,Tamil Nadu,7
+Gujarat,Kerala,5
+Haryana,Haryana,711
+Haryana,Not identified,396
+Haryana,Rajasthan,137
+Haryana,Himachal Pradesh,101
+Haryana,Punjab,33
+Haryana,Maharashtra,27
+Haryana,Madhya Pradesh,22
+Haryana,Karnataka,18
+Haryana,Uttarakhand,18
+Haryana,Gujarat,15
+Haryana,Tamil Nadu,14
+Haryana,Uttar Pradesh,11
+Haryana,Jammu & Kashmir,6
+Haryana,Kerala,5
+Himachal Pradesh,Himachal Pradesh,565
+Himachal Pradesh,Not identified,93
+Himachal Pradesh,Madhya Pradesh,15
+Himachal Pradesh,Maharashtra,13
+Himachal Pradesh,Punjab,5
+Himachal Pradesh,Rajasthan,5
+Himachal Pradesh,Haryana,5
+Jammu & Kashmir,Jammu & Kashmir,333
+Jammu & Kashmir,Not identified,31
+Jammu & Kashmir,Gujarat,20
+Jammu & Kashmir,Rajasthan,8
+Jammu & Kashmir,Punjab,7
+Jharkhand,Jharkhand,395
+Jharkhand,Not identified,283
+Jharkhand,West Bengal,10
+Jharkhand,Bihar,10
+Jharkhand,Madhya Pradesh,7
+Jharkhand,Maharashtra,6
+Jharkhand,Uttarakhand,5
+Karnataka,Karnataka,3001
+Karnataka,Not identified,815
+Karnataka,Maharashtra,42
+Karnataka,Andhra Pradesh,32
+Karnataka,Kerala,20
+Karnataka,Tamil Nadu,20
+Karnataka,Chhattisgarh,13
+Karnataka,Gujarat,9
+Karnataka,Abroad,8
+Karnataka,Uttarakhand,8
+Karnataka,Puducherry,7
+Karnataka,Uttar Pradesh,5
+Kerala,Kerala,2156
+Kerala,Not identified,830
+Kerala,Karnataka,131
+Kerala,Tamil Nadu,46
+Kerala,Rajasthan,34
+Kerala,Maharashtra,14
+Kerala,Puducherry,13
+Kerala,Madhya Pradesh,9
+Kerala,Gujarat,9
+Kerala,Andhra Pradesh,5
+Ladakh,Jammu & Kashmir,30
+Ladakh,Madhya Pradesh,5
+Madhya Pradesh,Madhya Pradesh,2321
+Madhya Pradesh,Not identified,1067
+Madhya Pradesh,Chhattisgarh,57
+Madhya Pradesh,Maharashtra,14
+Madhya Pradesh,Uttarakhand,11
+Madhya Pradesh,Rajasthan,9
+Madhya Pradesh,Uttar Pradesh,9
+Madhya Pradesh,Gujarat,6
+Maharashtra,Maharashtra,6941
+Maharashtra,Not identified,2418
+Maharashtra,Madhya Pradesh,101
+Maharashtra,Gujarat,49
+Maharashtra,Andhra Pradesh,28
+Maharashtra,Karnataka,11
+Maharashtra,Uttar Pradesh,11
+Maharashtra,Rajasthan,10
+Maharashtra,Tamil Nadu,10
+Maharashtra,West Bengal,9
+Maharashtra,Kerala,8
+Maharashtra,Punjab,7
+Maharashtra,Uttarakhand,7
+Maharashtra,Haryana,7
+Maharashtra,Chhattisgarh,6
+Manipur,Mizoram,102
+Manipur,Not identified,34
+Manipur,Assam,34
+Meghalaya,Not identified,129
+Meghalaya,Assam,122
+Meghalaya,Mizoram,78
+Mizoram,Mizoram,75
+Mizoram,Assam,33
+Mizoram,Not identified,26
+Nagaland,Not identified,160
+Nagaland,Assam,99
+Nagaland,Mizoram,47
+Nagaland,Puducherry,13
+Nagaland,Tamil Nadu,10
+Not identified,Not identified,7334
+Not identified,Gujarat,896
+Not identified,Karnataka,811
+Not identified,Andhra Pradesh,694
+Not identified,Haryana,581
+Not identified,Madhya Pradesh,580
+Not identified,Punjab,529
+Not identified,Maharashtra,376
+Not identified,Uttar Pradesh,359
+Not identified,Kerala,343
+Not identified,Uttarakhand,330
+Not identified,West Bengal,283
+Not identified,Tamil Nadu,169
+Not identified,Chhattisgarh,163
+Not identified,Rajasthan,131
+Not identified,Mizoram,91
+Not identified,Himachal Pradesh,87
+Not identified,Assam,56
+Not identified,Jharkhand,46
+Not identified,Odisha,30
+Not identified,Bihar,28
+Not identified,Abroad,22
+Not identified,Telangana,13
+Not identified,Puducherry,13
+Not identified,Tripura,11
+Not identified,Jammu & Kashmir,7
+Odisha,Odisha,892
+Odisha,Not identified,457
+Odisha,Gujarat,7
+Odisha,Andhra Pradesh,6
+Odisha,Maharashtra,5
+Odisha,West Bengal,5
+Puducherry,Not identified,257
+Puducherry,Puducherry,136
+Puducherry,Andhra Pradesh,6
+Puducherry,Tamil Nadu,5
+Punjab,Punjab,2046
+Punjab,Not identified,828
+Punjab,Rajasthan,128
+Punjab,Haryana,99
+Punjab,Jammu & Kashmir,96
+Punjab,Uttarakhand,46
+Punjab,Madhya Pradesh,40
+Punjab,Himachal Pradesh,29
+Punjab,Uttar Pradesh,14
+Punjab,Gujarat,11
+Punjab,Andhra Pradesh,10
+Punjab,Maharashtra,9
+Punjab,Tamil Nadu,8
+Punjab,Chhattisgarh,6
+Punjab,Karnataka,5
+Rajasthan,Rajasthan,1532
+Rajasthan,Not identified,1269
+Rajasthan,Gujarat,106
+Rajasthan,Maharashtra,98
+Rajasthan,Madhya Pradesh,91
+Rajasthan,Haryana,88
+Rajasthan,Karnataka,45
+Rajasthan,Uttar Pradesh,32
+Rajasthan,Andhra Pradesh,28
+Rajasthan,Tamil Nadu,21
+Rajasthan,Kerala,19
+Rajasthan,Uttarakhand,19
+Rajasthan,Chhattisgarh,16
+Rajasthan,Himachal Pradesh,11
+Rajasthan,Punjab,10
+Rajasthan,Telangana,8
+Rajasthan,Assam,7
+Sikkim,Not identified,7
+Tamil Nadu,Tamil Nadu,5559
+Tamil Nadu,Not identified,1363
+Tamil Nadu,Andhra Pradesh,83
+Tamil Nadu,Puducherry,57
+Tamil Nadu,Bihar,45
+Tamil Nadu,Maharashtra,16
+Tamil Nadu,Karnataka,14
+Tamil Nadu,Gujarat,14
+Tamil Nadu,Telangana,13
+Tamil Nadu,Rajasthan,6
+Tamil Nadu,Uttar Pradesh,5
+Tamil Nadu,Kerala,5
+Telangana,Andhra Pradesh,1097
+Telangana,Telangana,611
+Telangana,Not identified,117
+Telangana,Maharashtra,94
+Telangana,Rajasthan,21
+Telangana,Karnataka,17
+Telangana,Punjab,16
+Telangana,Puducherry,12
+Telangana,Assam,11
+Telangana,Tamil Nadu,10
+Telangana,Madhya Pradesh,9
+Telangana,Kerala,5
+Tripura,Tripura,173
+Tripura,Mizoram,69
+Tripura,Not identified,51
+Tripura,Assam,13
+Tripura,West Bengal,7
+Uttar Pradesh,Not identified,1698
+Uttar Pradesh,Uttar Pradesh,1302
+Uttar Pradesh,Uttarakhand,738
+Uttar Pradesh,Madhya Pradesh,385
+Uttar Pradesh,Maharashtra,161
+Uttar Pradesh,Rajasthan,122
+Uttar Pradesh,Punjab,93
+Uttar Pradesh,Tamil Nadu,91
+Uttar Pradesh,Gujarat,72
+Uttar Pradesh,Karnataka,68
+Uttar Pradesh,Andhra Pradesh,55
+Uttar Pradesh,Haryana,47
+Uttar Pradesh,Chhattisgarh,40
+Uttar Pradesh,West Bengal,29
+Uttar Pradesh,Kerala,28
+Uttar Pradesh,Telangana,24
+Uttar Pradesh,Assam,23
+Uttar Pradesh,Himachal Pradesh,19
+Uttar Pradesh,Jharkhand,16
+Uttar Pradesh,Bihar,10
+Uttar Pradesh,Puducherry,9
+Uttar Pradesh,Mizoram,8
+Uttarakhand,Uttarakhand,518
+Uttarakhand,Not identified,144
+Uttarakhand,Madhya Pradesh,23
+Uttarakhand,Gujarat,11
+Uttarakhand,Karnataka,9
+Uttarakhand,Maharashtra,8
+Uttarakhand,Rajasthan,6
+West Bengal,West Bengal,1637
+West Bengal,Not identified,921
+West Bengal,Gujarat,11
+West Bengal,Madhya Pradesh,8
+West Bengal,Maharashtra,8

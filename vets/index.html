@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Veterinarians on India's Register</title>
+<meta name="description" content="Entries on the Veterinary Council of India's Indian Veterinary Practitioners Register, 1994 to 2023: new veterinarians each year, the share of women, veterinarians per 10,000 people by state, where they live and where they studied.">
+<style>
+:root {
+  color-scheme: light;
+  --bg: #fcfcfb; --fg: #0b0b0b; --muted: #52514e; --panel: #f3f2ee; --line: #e2e1dc; --border: #d6d5cf;
+  --pop: #ffffff; --pop-shadow: 0 4px 16px rgba(0,0,0,.10);
+  --axis: #b9b8b1; --grid: #e2e1dc; --chart-muted: #b4b3ac;
+  --s1: #2a78d6; --s2: #eb6834;
+  --seq-1: #cde2fb; --seq-2: #86b6ef; --seq-3: #3987e5; --seq-4: #1c5cab; --seq-5: #0d366b;
+  --warn-bg: #fdf3dc; --warn-line: #f0d48f; --warn-ink: #9a6400;
+  --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --cap: 0.8125rem; --r: 8px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #1a1a19; --fg: #f0efec; --muted: #c3c2b7; --panel: #242423; --line: #383835; --border: #45443f;
+    --pop: #2a2a28; --pop-shadow: 0 4px 16px rgba(0,0,0,.45);
+    --axis: #5c5b55; --grid: #383835; --chart-muted: #6e6d66;
+    --s1: #3987e5; --s2: #d95926;
+    --warn-bg: #33290f; --warn-line: #6b5419; --warn-ink: #f0c25a;
+    --seq-1: #184f95; --seq-2: #256abf; --seq-3: #3987e5; --seq-4: #6da7ec; --seq-5: #b7d3f6;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #1a1a19; --fg: #f0efec; --muted: #c3c2b7; --panel: #242423; --line: #383835; --border: #45443f;
+  --pop: #2a2a28; --pop-shadow: 0 4px 16px rgba(0,0,0,.45);
+  --axis: #5c5b55; --grid: #383835; --chart-muted: #6e6d66;
+  --s1: #3987e5; --s2: #d95926;
+  --warn-bg: #33290f; --warn-line: #6b5419; --warn-ink: #f0c25a;
+  --seq-1: #184f95; --seq-2: #256abf; --seq-3: #3987e5; --seq-4: #6da7ec; --seq-5: #b7d3f6;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--fg); }
+body { font-family: var(--sans); line-height: 1.5; }
+a { color: inherit; }
+.site { max-width: 1040px; margin: 0 auto; padding: 32px 16px 48px; display: flex; flex-direction: column; gap: 40px; }
+.head { display: flex; flex-direction: column; gap: 8px; }
+.head h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(1.8rem, 4vw, 2.5rem); margin: 0; text-wrap: balance; }
+.crumb { font-size: var(--cap); color: var(--muted); margin: 0; }
+.lede, .say { margin: 0; max-width: 72ch; line-height: 1.55; }
+.warn { display: flex; gap: 10px; align-items: flex-start; max-width: 76ch; margin: 0; padding: 10px 14px; border-radius: var(--r);
+  background: var(--warn-bg); border: 1px solid var(--warn-line); font-size: var(--cap); line-height: 1.5; }
+.warn svg { flex: none; width: 18px; height: 18px; margin-top: 1px; color: var(--warn-ink); }
+.warn b { font-weight: 600; }
+.note { color: var(--muted); font-size: var(--cap); line-height: 1.5; max-width: 76ch; margin: 0; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 16px; }
+.tile { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: 16px; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.tile .v { font-family: var(--serif); font-size: 2rem; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.tile .l { color: var(--muted); font-size: var(--cap); line-height: 1.4; }
+section { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+h2 { font-size: 1.25rem; font-weight: 600; margin: 0; text-wrap: balance; }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: var(--cap); color: var(--muted); list-style: none; padding: 0; margin: 0; }
+.sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+.chart { position: relative; }
+.chart svg { display: block; overflow: visible; }
+.chart svg text { fill: var(--muted); font-size: var(--cap); font-family: var(--sans); }
+.chart svg text.val { fill: var(--fg); font-variant-numeric: tabular-nums; }
+.chart svg text.strong { fill: var(--fg); font-weight: 600; }
+.chart .domain { stroke: var(--axis); }
+.chart .tick line { stroke: var(--grid); }
+.chart .st { stroke: var(--bg); stroke-width: 0.75; }
+.chart .st.none { fill: var(--panel); stroke: var(--axis); stroke-dasharray: 2,2; }
+.chart .st.on { stroke: var(--fg); stroke-width: 1.5; }
+.tip { position: absolute; pointer-events: none; background: var(--pop); border: 1px solid var(--border); box-shadow: var(--pop-shadow); border-radius: var(--r); padding: 8px 10px; font-size: var(--cap); line-height: 1.5; white-space: nowrap; z-index: 5; }
+.tip .tt { font-weight: 600; margin-bottom: 2px; }
+.tip b { font-variant-numeric: tabular-nums; }
+.grid2 { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 40px; align-items: start; }
+@media (max-width: 760px) { .grid2 { grid-template-columns: minmax(0, 1fr); gap: 16px; } }
+.pick { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.pick label { font-size: var(--cap); color: var(--muted); }
+.pick select { font: inherit; color: var(--fg); background: var(--panel); border: 1px solid var(--border); border-radius: var(--r); padding: 6px 10px; min-height: 40px; max-width: 100%; }
+.pick select:focus-visible, .seg button:focus-visible { outline: 2px solid var(--fg); outline-offset: 1px; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; }
+.seg button { font: inherit; font-size: var(--cap); background: transparent; color: var(--muted); border: 0; padding: 6px 12px; min-height: 36px; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--panel); color: var(--fg); font-weight: 600; }
+.row { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; }
+details summary { cursor: pointer; font-weight: 600; }
+details ul { margin: 8px 0 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 4px; max-width: 76ch; line-height: 1.5; }
+table.data { border-collapse: collapse; font-size: var(--cap); width: 100%; font-variant-numeric: tabular-nums; }
+table.data th, table.data td { text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--line); }
+table.data th:first-child, table.data td:first-child { text-align: left; }
+.tablewrap { overflow-x: auto; }
+.foot { border-top: 1px solid var(--line); padding-top: 16px; color: var(--muted); font-size: var(--cap); display: flex; flex-direction: column; gap: 6px; }
+.fail { color: var(--muted); font-size: var(--cap); }
+@media (max-width: 520px) { .tile .v { font-size: 1.6rem; } .tip { white-space: normal; max-width: 240px; } .pick select { width: 100%; } }
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+</head>
+<body>
+<main class="site">
+  <header class="head">
+    <p class="crumb"><a href="../">Doctors dashboard</a> · <a href="../dentists/">Dentists</a> · Veterinarians</p>
+    <h1>Veterinarians on India's Veterinary Register</h1>
+    <p class="lede" id="lede">Loading…</p>
+  </header>
+
+  <div class="tiles" id="tiles"></div>
+
+  <section>
+    <h2>New registrations each year</h2>
+    <p class="say" id="year-say"></p>
+    <ul class="legend" aria-label="Legend">
+      <li><span class="sw" style="background: var(--s1)"></span>Women</li>
+      <li><span class="sw" style="background: var(--s2)"></span>Men</li>
+      <li><span class="sw" style="background: var(--chart-muted)"></span>Unknown</li>
+    </ul>
+    <div class="chart" id="year-chart"></div>
+    <p class="note">Entries in each year's Gazette notification of the Indian Veterinary Practitioners Register. 1994 is the first register, with everyone registered by then, so it is shown separately. Each later year lists that year's new entries. The Council's website has no file for 2008, and its 1999 link opens the 1998 file, so those years are missing. Older notifications are scans, read here by text recognition, so a few entries may have been missed.</p>
+  </section>
+
+  <section>
+    <h2>Women's share of new veterinarians</h2>
+    <p class="say" id="women-say"></p>
+    <div class="chart" id="women-chart"></div>
+    <p class="note">Share of women among new entries whose gender could be identified. Most entries say "S/o" (son of) or "D/o" (daughter of); the rest are estimated from first names. 1994 is the first register, covering everyone registered by then.</p>
+  </section>
+
+  <section>
+    <h2>Veterinarians per 10,000 people, by state</h2>
+    <p class="warn" role="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg><span><b>Registrations, not practising veterinarians.</b> This is the register, not a list of veterinarians working today. It never removes those who have retired, emigrated or died, and counts someone registered in two states twice, so these numbers overstate how many are practising.</span></p>
+    <p class="say" id="state-say"></p>
+    <ul class="legend" id="map-legend" aria-label="Legend"></ul>
+    <div class="grid2">
+      <div class="chart" id="map"></div>
+      <div class="chart" id="state-bars"></div>
+    </div>
+    <p class="note">State of registration, from the state council in each registration number (for example APSVC for Andhra Pradesh); where that couldn't be read, the state of the home address. Divided by the state's projected population on 1 July 2026. Point at or tap a state for details.</p>
+  </section>
+
+  <section>
+    <h2>Where veterinarians live</h2>
+    <p class="say" id="pin-say"></p>
+    <div class="grid2">
+      <div class="chart" id="pin-map"></div>
+      <div class="chart" id="pin-list"></div>
+    </div>
+    <p class="note">Each circle is a PIN code area, sized by how many veterinarians on the register give it in their address. Only PIN code areas with at least five veterinarians are shown. Addresses are as given at registration, so they show where veterinarians come from, not where they work. Boundaries: DataMeet. PIN locations: India Post pincode directory.</p>
+  </section>
+
+  <section>
+    <h2>Women and men, by state</h2>
+    <p class="say" id="gender-say"></p>
+    <ul class="legend" aria-label="Legend">
+      <li><span class="sw" style="background: var(--s1)"></span>Women</li>
+      <li><span class="sw" style="background: var(--s2)"></span>Men</li>
+      <li><span class="sw" style="background: var(--chart-muted)"></span>Unknown</li>
+    </ul>
+    <div class="chart" id="gender-bars"></div>
+    <p class="note">All entries, 1994 to 2023. States with fewer than 500 entries are left out. Sorted by the share of women among those whose gender could be identified.</p>
+  </section>
+
+  <section>
+    <h2>Age today</h2>
+    <p class="say" id="age-say"></p>
+    <ul class="legend" aria-label="Legend">
+      <li><span class="sw" style="background: var(--s1)"></span>Women</li>
+      <li><span class="sw" style="background: var(--s2)"></span>Men</li>
+      <li><span class="sw" style="background: var(--chart-muted)"></span>Unknown</li>
+    </ul>
+    <div class="chart" id="age-chart"></div>
+    <p class="note">Age in 2026 from the date of birth on the register, for entries that have one. The register never removes anyone, so the older bands include many who have retired or died.</p>
+  </section>
+
+  <section>
+    <h2>Where they studied</h2>
+    <p class="say" id="study-say"></p>
+    <div class="chart" id="study-bars"></div>
+    <p class="note">State of the university that awarded the veterinary degree, matched from the qualification column (for example TANUVAS, MAFSU or GADVASU). Universities that have moved state, such as Pantnagar (now Uttarakhand), are placed in their present state.</p>
+  </section>
+
+  <section>
+    <h2>The numbers</h2>
+    <p class="warn" role="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg><span><b>Registrations, not practising veterinarians.</b> These counts include veterinarians who have retired, emigrated or died, and anyone registered in two states, so they overstate the number working today.</span></p>
+    <div class="tablewrap" id="table"></div>
+  </section>
+
+  <section>
+    <details>
+      <summary>About the data</summary>
+      <ul>
+        <li>Source: the Indian Veterinary Practitioners Register, kept by the Veterinary Council of India and published in the Gazette of India: the first register of 1994 and yearly supplements of new entries to 2023, downloaded from the Council's website in December 2026.</li>
+        <li>Each notification lists the veterinarian's name with their father's name, registration number, address, qualification and date of birth. Notifications from 1994 to 2012 are scanned images and were read with text recognition, so some entries and fields may be missing or misread; the counts for those years are slightly low.</li>
+        <li>The register is not a list of practising veterinarians: nobody is removed when they retire, emigrate or die, and someone registered in two states appears twice.</li>
+        <li>Gender: "S/o" (son of) or "D/o" (daughter of) where given, otherwise estimated from first names.</li>
+        <li>Populations: projections for 1 July 2026 from the Report of the Technical Group on Population Projections (National Commission on Population, 2020).</li>
+        <li>The register includes names, addresses and dates of birth, so the raw data is kept private and only totals are published; PIN code areas with fewer than five veterinarians are left out of the map. The tables behind the charts are in the <a href="https://github.com/nethahussain/india-doctors-dashboard/tree/main/vets/data">data folder</a>.</li>
+      </ul>
+    </details>
+  </section>
+
+  <footer class="foot">
+    <span>Source: <a href="https://vci.dahd.gov.in/indian-veterinary-practitioners-register">Veterinary Council of India, Indian Veterinary Practitioners Register</a> (Gazette of India, 1994–2023), downloaded December 2026.</span>
+    <span>See also the dashboards of <a href="../">doctors</a> and <a href="../dentists/">dentists</a>.</span>
+    <span>Visits are counted with <a href="https://www.goatcounter.com/">GoatCounter</a>, which sets no cookies and keeps no personal data.</span>
+    <span>Created by Netha Hussain. Coding done with Claude Opus 5.5.</span>
+  </footer>
+</main>
+
+<script>
+const fmt = d3.format(','), f1 = d3.format('.1f'), f2 = d3.format('.2f'), pct = d3.format('.0%');
+const CUTS = [0.25, 0.5, 0.75, 1], CUT_LABELS = ['Under 0.25', '0.25–0.5', '0.5–0.75', '0.75–1', '1 or more'];
+const seq = (v) => 'var(--seq-' + (1 + d3.bisectRight(CUTS, v)) + ')';
+const SEX = [{ key: 'Female', label: 'Women', color: 'var(--s1)' }, { key: 'Male', label: 'Men', color: 'var(--s2)' }, { key: 'Unknown', label: 'Unknown', color: 'var(--chart-muted)' }];
+const share = (r) => r.Female / Math.max(1, r.Female + r.Male);
+const list = (a) => a.join(', ').replace(/, ([^,]*)$/, ' and $1');
+let D = null;
+
+function tipAt(tip, el, ev) {
+  const b = el.getBoundingClientRect(), t = tip.node().getBoundingClientRect();
+  let x = ev.clientX - b.left + 14, y = ev.clientY - b.top + 14;
+  if (x + t.width > b.width) x = Math.max(0, ev.clientX - b.left - t.width - 14);
+  tip.style('left', x + 'px').style('top', y + 'px');
+}
+function fillTip(tip, title, lines) {
+  tip.attr('hidden', null).html('');
+  tip.append('div').attr('class', 'tt').text(title);
+  for (const l of lines) {
+    const d = tip.append('div');
+    if (l.color) d.append('span').attr('class', 'sw').style('background', l.color);
+    d.append('span').text(l.text + ' ');
+    d.append('b').text(l.value);
+  }
+}
+function sexTip(r) {
+  return [{ text: 'Women', value: fmt(r.Female), color: 'var(--s1)' }, { text: 'Men', value: fmt(r.Male), color: 'var(--s2)' },
+    { text: 'Unknown', value: fmt(r.Unknown), color: 'var(--chart-muted)' }, { text: 'Women, of those known', value: pct(share(r)) }];
+}
+
+function hbars(el, rows, o) {
+  el.replaceChildren();
+  const W = Math.max(280, el.clientWidth), rowH = o.rowH || 24, f = o.fmt || fmt;
+  const probe = d3.select(el).append('svg').attr('width', 0).attr('height', 0);
+  let lw = 0, vw = 0;
+  for (const r of rows) {
+    lw = Math.max(lw, probe.append('text').text(r.label).node().getComputedTextLength());
+    vw = Math.max(vw, probe.append('text').text(r.valText || f(r.total)).node().getComputedTextLength());
+  }
+  probe.remove();
+  const m = { t: 4, b: 4, l: Math.min(Math.ceil(lw) + 10, Math.round(W * 0.45)), r: Math.ceil(vw) + 10 };
+  const H = m.t + m.b + rowH * rows.length;
+  const x = d3.scaleLinear().domain([0, o.max || d3.max(rows, (r) => r.total) || 1]).range([m.l, W - m.r]);
+  const y = d3.scaleBand().domain(rows.map((r) => r.label)).range([m.t, H - m.b]).paddingInner(0.25);
+  const svg = d3.select(el).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img').attr('aria-label', o.aria);
+  svg.append('g').selectAll('text').data(rows).join('text').attr('x', m.l - 6).attr('y', (r) => y(r.label) + y.bandwidth() / 2).attr('dy', '0.32em')
+    .attr('text-anchor', 'end').attr('class', (r) => (r.strong ? 'strong' : null)).text((r) => r.label)
+    .each(function (r) { let t = r.label; while (t.length > 4 && this.getComputedTextLength() > m.l - 8) { t = t.slice(0, -1); this.textContent = t.trimEnd() + '…'; } });
+  const g = svg.append('g');
+  for (const r of rows) {
+    let x0 = 0;
+    for (const s of o.series) {
+      const v = r.parts[s.key] || 0;
+      if (!v) continue;
+      const w = x(x0 + v) - x(x0);
+      g.append('rect').attr('x', x(x0)).attr('y', y(r.label)).attr('height', y.bandwidth()).attr('width', Math.max(0, w - (w > 3 ? 2 : 0)))
+        .attr('rx', 2).style('fill', r.color || s.color);
+      x0 += v;
+    }
+    g.append('text').attr('class', 'val').attr('x', x(r.total) + 6).attr('y', y(r.label) + y.bandwidth() / 2).attr('dy', '0.32em').text(r.valText || f(r.total));
+  }
+  const tip = d3.select(el).append('div').attr('class', 'tip').attr('hidden', '');
+  svg.append('g').selectAll('rect').data(rows).join('rect').attr('x', 0).attr('width', W)
+    .attr('y', (r) => y(r.label) - (y.step() - y.bandwidth()) / 2).attr('height', y.step()).attr('fill', 'transparent')
+    .on('pointerenter pointermove', function (ev, r) { fillTip(tip, r.title || r.label, r.tip); tipAt(tip, el, ev); })
+    .on('pointerleave', (ev) => { if (ev.pointerType !== 'touch') tip.attr('hidden', ''); });
+}
+
+// Vertical columns, stacked by SEX (or a single value), with a hover tooltip.
+function columns(el, rows, o) {
+  el.replaceChildren();
+  const W = Math.max(280, el.clientWidth), H = o.H || 280, m = { t: 16, r: 8, b: 34, l: 54 };
+  const x = d3.scaleBand().domain(rows.map((r) => r.key)).range([m.l, W - m.r]).paddingInner(0.2);
+  const y = d3.scaleLinear().domain([0, o.max || d3.max(rows, (r) => r.total) || 1]).nice().range([H - m.b, m.t]);
+  const svg = d3.select(el).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img').attr('aria-label', o.aria);
+  svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5, o.yFmt || 's').tickSize(-(W - m.l - m.r))).call((g) => g.select('.domain').remove());
+  const every = Math.max(1, Math.ceil(rows.length / Math.floor((W - m.l) / 46)));
+  svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).tickValues(rows.map((r) => r.key).filter((k, i) => i % every === 0 || i === rows.length - 1)).tickSizeOuter(0));
+  const tip = d3.select(el).append('div').attr('class', 'tip').attr('hidden', '');
+  for (const r of rows) {
+    let y0 = 0;
+    for (const s of o.series) {
+      const v = r.parts[s.key] || 0;
+      if (!v) continue;
+      const top = y(y0 + v), h = y(y0) - top;
+      svg.append('rect').attr('x', x(r.key)).attr('width', x.bandwidth()).attr('y', top).attr('height', Math.max(0, h - (h > 3 ? 1.5 : 0))).attr('rx', 1.5)
+        .style('fill', r.color || s.color);
+      y0 += v;
+    }
+    if (r.label) svg.append('text').attr('class', 'val').attr('x', x(r.key) + x.bandwidth() / 2).attr('y', y(r.total) - 6).attr('text-anchor', 'middle').text(r.label);
+    svg.append('rect').attr('x', x(r.key) - x.step() * 0.1).attr('width', x.step()).attr('y', m.t).attr('height', H - m.b - m.t).attr('fill', 'transparent')
+      .on('pointerenter pointermove', (ev) => { fillTip(tip, r.title || String(r.key), r.tip); tipAt(tip, el, ev); })
+      .on('pointerleave', (ev) => { if (ev.pointerType !== 'touch') tip.attr('hidden', ''); });
+  }
+  if (o.after) o.after(svg, x, y, W, H, m);
+}
+
+function tiles() {
+  const IN = D.india, yrs = D.years.filter((r) => r.year > 1994), last = yrs[yrs.length - 1];
+  const t = [
+    [fmt(IN.entries), 'Entries on the register, 1994 to ' + last.year],
+    [f1(IN.per_10k), 'Registered veterinarians per 10,000 people in 2026'],
+    [pct(share(last)), 'Estimated share of women among new entries in ' + last.year],
+    [fmt(Math.round(d3.mean(yrs.filter((r) => r.year >= last.year - 4), (r) => r.Total))), 'New entries a year, average of the last five years'],
+  ];
+  d3.select('#tiles').selectAll('.tile').data(t).join('div').attr('class', 'tile').html('')
+    .call((s) => { s.append('div').attr('class', 'v').text((d) => d[0]); s.append('div').attr('class', 'l').text((d) => d[1]); });
+  document.getElementById('lede').textContent = 'The Veterinary Council of India keeps the Indian Veterinary Practitioners Register and publishes it in the Gazette of India: a first register in 1994 and a list of new entries most years since. Together they list ' +
+    fmt(IN.entries) + ' entries, about ' + f1(IN.per_10k) + ' for every 10,000 people. Each entry gives a name, a registration number, an address, a qualification and a date of birth, so this page can show where veterinarians register, live and studied, how old they are, and how many are women.';
+}
+
+function yearChart() {
+  const yrs = D.years.filter((r) => r.year > 1994);
+  const all = d3.range(1995, yrs[yrs.length - 1].year + 1).map((y) => yrs.find((r) => r.year === y) || { year: y, Female: 0, Male: 0, Unknown: 0, Total: 0, missing: true });
+  columns(document.getElementById('year-chart'), all.map((r) => ({ key: r.year, total: r.Total, parts: r, title: String(r.year),
+    tip: r.missing ? [{ text: 'No file for this year', value: '' }] : [{ text: 'New entries', value: fmt(r.Total) }, ...sexTip(r)] })),
+    { series: SEX, aria: 'Stacked columns of new entries on the veterinary register per year from 1995, split into women, men and unknown.',
+      after: (svg, x, y, W, H, m) => { for (const r of all) if (r.missing) svg.append('text').attr('x', x(r.year) + x.bandwidth() / 2).attr('y', H - m.b - 6).attr('text-anchor', 'middle').text('–'); } });
+  const b = D.years.find((r) => r.year === 1994), peak = yrs.reduce((a, r) => (r.Total > a.Total ? r : a));
+  document.getElementById('year-say').textContent = 'The first register of 1994 listed ' + fmt(b.Total) + ' veterinarians. Since then, between about ' +
+    fmt(d3.min(yrs, (r) => r.Total)) + ' and ' + fmt(peak.Total) + ' have joined in a year; the most were in ' + peak.year + '. In the last five years, about ' +
+    fmt(Math.round(d3.mean(yrs.slice(-5), (r) => r.Total))) + ' a year joined.';
+}
+
+function womenChart() {
+  const yrs = D.years.filter((r) => r.Female + r.Male >= 50);
+  columns(document.getElementById('women-chart'), yrs.map((r) => ({ key: r.year === 1994 ? 'By 1994' : r.year, total: share(r), parts: { v: share(r) },
+    color: r.year === 1994 ? 'var(--chart-muted)' : 'var(--s1)', label: (r.year === 1994 || r === yrs[yrs.length - 1]) ? pct(share(r)) : '',
+    title: r.year === 1994 ? 'First register, 1994' : String(r.year), tip: sexTip(r) })),
+    { series: [{ key: 'v', color: 'var(--s1)' }], max: 0.7, yFmt: '%', H: 240, aria: 'Columns of the share of women among new veterinary registrations each year, rising over time.' });
+  const a = yrs.find((r) => r.year === 1994), z = yrs[yrs.length - 1];
+  const half = yrs.find((r) => r.year > 1994 && share(r) >= 0.5);
+  document.getElementById('women-say').textContent = 'Veterinary medicine in India was overwhelmingly male: women were ' + pct(share(a)) + ' of the first register in 1994. Among new veterinarians in ' + z.year + ', ' + pct(share(z)) + ' were women' +
+    (half ? ', and women first made up half of a year’s new entries in ' + half.year + '.' : '.');
+}
+
+function stateMap(el, valueOf, colorOf, tipOf, aria) {
+  el.replaceChildren();
+  const W = Math.max(260, el.clientWidth), pad = 4;
+  const proj = d3.geoMercator().fitWidth(W - 2 * pad, D.geo);
+  const b = d3.geoPath(proj).bounds(D.geo);
+  const H = Math.ceil(b[1][1] - b[0][1]) + 2 * pad;
+  proj.fitExtent([[pad, pad], [W - pad, H - pad]], D.geo);
+  const path = d3.geoPath(proj);
+  const svg = d3.select(el).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img').attr('aria-label', aria);
+  const tip = d3.select(el).append('div').attr('class', 'tip').attr('hidden', '');
+  svg.append('g').selectAll('path').data(D.geo.features).join('path').attr('d', path)
+    .attr('class', (f) => 'st' + (valueOf(f) == null ? ' none' : ''))
+    .style('fill', (f) => (valueOf(f) == null ? null : colorOf(valueOf(f))))
+    .on('pointerenter pointermove', function (ev, f) { d3.select(this).classed('on', true).raise(); fillTip(tip, f.properties.name, tipOf(f)); tipAt(tip, el, ev); })
+    .on('pointerleave', function (ev) { d3.select(this).classed('on', false); if (ev.pointerType !== 'touch') tip.attr('hidden', ''); });
+  return { svg, proj };
+}
+
+// The state map file joins Jammu & Kashmir and Ladakh; the register has them apart.
+function stateRow(name) {
+  if (name === 'Jammu & Kashmir and Ladakh') {
+    const a = D.by.get('Jammu & Kashmir'), b = D.by.get('Ladakh');
+    if (!a && !b) return null;
+    const n = (a ? a.entries : 0) + (b ? b.entries : 0), p = (a ? a.population_2026 : 0) + (b ? b.population_2026 : 0);
+    return { state: name, entries: n, population_2026: p, per_10k: n / p * 1e4 };
+  }
+  return D.by.get(name) || null;
+}
+
+function states() {
+  const rows = D.states.filter((r) => r.population_2026);
+  stateMap(document.getElementById('map'), (f) => stateRow(f.properties.name)?.per_10k ?? null, seq,
+    (f) => { const r = stateRow(f.properties.name); return r ? [{ text: 'Per 10,000 people', value: f1(r.per_10k), color: seq(r.per_10k) }, { text: 'Entries', value: fmt(r.entries) }] : [{ text: 'No entries', value: '' }]; },
+    'Map of India with each state shaded by registered veterinarians per 10,000 people.');
+  d3.select('#map-legend').selectAll('li').data(CUT_LABELS).join('li').html('')
+    .call((s) => { s.append('span').attr('class', 'sw').style('background', (d, i) => 'var(--seq-' + (i + 1) + ')'); s.append('span').text((d) => d); });
+  const all = [...rows, { ...D.india, state: 'India', strong: true }].sort((a, b) => b.per_10k - a.per_10k);
+  hbars(document.getElementById('state-bars'), all.map((r) => ({ label: r.state, total: r.per_10k, parts: { v: r.per_10k }, strong: r.strong,
+    color: r.strong ? 'var(--fg)' : seq(r.per_10k), tip: [{ text: 'Per 10,000 people', value: f2(r.per_10k) }, { text: 'Entries', value: fmt(r.entries) }] })),
+    { series: [{ key: 'v', color: 'var(--s1)' }], fmt: f1, rowH: 20, aria: 'Bars of registered veterinarians per 10,000 people for each state, highest first.' });
+  const big = rows.filter((r) => r.population_2026 >= 20e6).sort((a, b) => b.per_10k - a.per_10k);
+  const most = rows.slice().sort((a, b) => b.entries - a.entries);
+  document.getElementById('state-say').textContent = 'Among the larger states, ' + list(big.slice(0, 3).map((r) => r.state + ' (' + f1(r.per_10k) + ')')) +
+    ' have the most registered veterinarians per person, and ' + list(big.slice(-3).reverse().map((r) => r.state + ' (' + f1(r.per_10k) + ')')) + ' the fewest. ' +
+    most[0].state + ' has the most entries of any state, ' + fmt(most[0].entries) + '. The state of ' + fmt(D.unplaced ? D.unplaced.entries : 0) + ' entries (' + pct((D.unplaced ? D.unplaced.entries : 0) / D.india.entries) + '), mostly in the poorly scanned 1990s lists, could not be read, so the state figures are on the low side.';
+}
+
+function pins() {
+  const el = document.getElementById('pin-map');
+  const { svg, proj } = stateMap(el, () => null, () => null, (f) => [{ text: 'Veterinarians in PIN areas shown', value: fmt(d3.sum(D.pins.filter((p) => stateKey(p.state) === f.properties.name), (p) => p.vets)) }],
+    'Map of India with a circle for each PIN code area, sized by the number of veterinarians whose address is there.');
+  svg.selectAll('path.st').classed('none', false).style('fill', 'var(--panel)');
+  const r = d3.scaleSqrt().domain([0, d3.max(D.pins, (p) => p.vets)]).range([0, Math.max(6, el.clientWidth / 50)]);
+  svg.append('g').selectAll('circle').data(D.pins.slice().sort((a, b) => b.vets - a.vets)).join('circle')
+    .attr('cx', (p) => proj([p.lon, p.lat])[0]).attr('cy', (p) => proj([p.lon, p.lat])[1]).attr('r', (p) => Math.max(1.2, r(p.vets)))
+    .style('fill', 'var(--s1)').style('fill-opacity', 0.3).style('stroke', 'var(--s1)').style('stroke-width', 0.5).style('pointer-events', 'none');
+  const top = D.pins.slice(0, 12);
+  const box = d3.select('#pin-list').html('');
+  box.append('p').attr('class', 'say').style('font-weight', 600).style('margin-bottom', '8px').text('PIN code areas with the most veterinarians');
+  const t = box.append('table').attr('class', 'data');
+  t.append('tbody').selectAll('tr').data(top).join('tr').html('').call((tr) => tr.selectAll('td').data((p) => [p.place + ', ' + p.district, p.state, fmt(p.vets)]).join('td').text((d) => d));
+  const inPins = d3.sum(D.pins, (p) => p.vets);
+  document.getElementById('pin-say').textContent = fmt(inPins) + ' veterinarians live in the ' + fmt(D.pins.length) + ' PIN code areas with at least five. The largest clusters are around the veterinary colleges and state capitals: ' +
+    list(top.slice(0, 4).map((p) => p.place + ' (' + p.district + ')')) + '.';
+}
+const stateKey = (s) => (s === 'Jammu & Kashmir' || s === 'Ladakh' ? 'Jammu & Kashmir and Ladakh' : s);
+
+function gender() {
+  const rows = D.states.filter((r) => r.entries >= 500).sort((a, b) => share(b) - share(a));
+  const all = [...rows, { ...D.india, state: 'India', strong: true }].sort((a, b) => share(b) - share(a));
+  hbars(document.getElementById('gender-bars'), all.map((r) => ({ label: r.state, total: 1, valText: pct(share(r)) + ' women', strong: r.strong,
+    parts: { Female: r.Female / r.entries, Male: r.Male / r.entries, Unknown: r.Unknown / r.entries }, tip: sexTip(r) })),
+    { series: SEX, rowH: 20, aria: 'Stacked bars for each state of the share of women, men and unknown among registered veterinarians.' });
+  document.getElementById('gender-say').textContent = 'Across all entries since 1994, ' + pct(share(D.india)) + ' are women. The share is highest in ' +
+    list(rows.slice(0, 3).map((r) => r.state + ' (' + pct(share(r)) + ')')) + ', and lowest in ' + list(rows.slice(-3).reverse().map((r) => r.state + ' (' + pct(share(r)) + ')')) + '.';
+}
+
+function age() {
+  columns(document.getElementById('age-chart'), D.age.map((r) => ({ key: r.band, total: r.Total, parts: r, title: r.band, tip: [{ text: 'Entries', value: fmt(r.Total) }, ...sexTip(r)] })),
+    { series: SEX, H: 260, aria: 'Stacked columns of registered veterinarians by age band today, split into women, men and unknown.' });
+  const n = d3.sum(D.age, (r) => r.Total), young = D.age.filter((r) => r.band === 'Under 35' || r.band === '35–44');
+  const u = D.age.find((r) => r.band === 'Under 35');
+  document.getElementById('age-say').textContent = 'Of the ' + fmt(n) + ' entries with a date of birth, ' + pct(d3.sum(young, (r) => r.Total) / n) + ' are under 45 today. Among those under 35, ' + pct(share(u)) + ' are women.';
+}
+
+function study() {
+  const s = d3.rollups(D.study.filter((r) => r.studied_in !== 'Not identified'), (v) => d3.sum(v, (r) => r.entries), (r) => r.studied_in).sort((a, b) => b[1] - a[1]);
+  const tot = d3.sum(s, (d) => d[1]);
+  hbars(document.getElementById('study-bars'), s.map(([k, v]) => ({ label: k, total: v, parts: { v }, color: k === 'Abroad' ? 'var(--s2)' : 'var(--s1)',
+    tip: [{ text: 'Entries', value: fmt(v) }, { text: 'Share of those matched', value: pct(v / tot) }] })),
+    { series: [{ key: 'v', color: 'var(--s1)' }], rowH: 20, aria: 'Bars of the number of registered veterinarians by the state of the university that awarded their degree.' });
+  const same = d3.sum(D.study.filter((r) => r.studied_in === r.state), (r) => r.entries);
+  const known = d3.sum(D.study.filter((r) => r.studied_in !== 'Not identified' && r.state !== 'Not identified'), (r) => r.entries);
+  const abroad = (s.find((d) => d[0] === 'Abroad') || [0, 0])[1];
+  document.getElementById('study-say').textContent = 'Most veterinarians study in the state where they register: ' + pct(same / known) + ' of those whose university could be matched did. ' +
+    list(s.slice(0, 3).map(([k, v]) => k + ' (' + fmt(v) + ')')) + ' have trained the most. Unlike doctors, very few studied abroad: ' + fmt(abroad) + '.';
+}
+
+function table() {
+  const rows = D.states.slice().sort((a, b) => b.entries - a.entries);
+  const t = d3.select('#table').html('').append('table').attr('class', 'data');
+  t.append('thead').append('tr').selectAll('th').data(['State', 'Entries', 'Per 10,000 people', 'Women', 'Men', 'Unknown', 'Women, of those known']).join('th').text((d) => d);
+  t.append('tbody').selectAll('tr').data([...rows, { ...D.india, state: 'India' }]).join('tr').html('')
+    .call((tr) => tr.selectAll('td').data((r) => [r.state, fmt(r.entries), r.per_10k ? f2(r.per_10k) : '–', fmt(r.Female), fmt(r.Male), fmt(r.Unknown), pct(share(r))]).join('td').text((d) => d))
+    .style('font-weight', (r) => (r.state === 'India' ? 600 : null));
+}
+
+function drawAll() { if (!D) return; tiles(); yearChart(); womenChart(); states(); pins(); gender(); age(); study(); table(); }
+
+Promise.all(['councils', 'per_year', 'age_band', 'study', 'pins'].map((n) => d3.csv('data/' + n + '.csv', d3.autoType)).concat([d3.json('data/india_states.json')]))
+  .then(([councils, years, ageRows, studyRows, pinRows, geo]) => {
+    const india = councils.find((r) => r.state === 'India');
+    // states with a council of their own (a handful of entries elsewhere come only from home addresses)
+    const st = councils.filter((r) => r.state !== 'India' && r.state !== 'Not identified' && r.entries >= 20);
+    const unplaced = councils.find((r) => r.state === 'Not identified');
+    D = { india, unplaced, states: st, by: new Map(st.map((r) => [r.state, r])), years: years.map((r) => ({ ...r })), age: ageRows, study: studyRows, pins: pinRows, geo };
+    drawAll();
+  })
+  .catch((e) => { console.error(e); document.getElementById('lede').textContent = 'The data could not be loaded.'; });
+let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(drawAll, 150); });
+</script>
+<script data-goatcounter="https://nethahussain.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
