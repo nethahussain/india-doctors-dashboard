@@ -98,7 +98,7 @@ table.data th:first-child, table.data td:first-child { text-align: left; }
 <body>
 <main class="site">
   <header class="head">
-    <p class="crumb"><a href="../">Doctors dashboard</a> · <a href="../dentists/">Dentists</a> · Veterinarians</p>
+    <p class="crumb"><a href="../">Doctors dashboard</a> · <a href="../dentists/">Dentists</a> · Veterinarians · <a href="../neetpg/">NEET-PG seats</a></p>
     <h1>Veterinarians on India's Veterinary Register</h1>
     <p class="lede" id="lede">Loading…</p>
   </header>
@@ -199,7 +199,7 @@ table.data th:first-child, table.data td:first-child { text-align: left; }
 
   <footer class="foot">
     <span>Source: <a href="https://vci.dahd.gov.in/indian-veterinary-practitioners-register">Veterinary Council of India, Indian Veterinary Practitioners Register</a> (Gazette of India, 1994–2023), downloaded December 2026.</span>
-    <span>See also the dashboards of <a href="../">doctors</a> and <a href="../dentists/">dentists</a>.</span>
+    <span>See also the dashboards of <a href="../">doctors</a> and <a href="../dentists/">dentists</a>, and <a href="../neetpg/">who got which NEET-PG 2026 seat</a>.</span>
     <span>Visits are counted with <a href="https://www.goatcounter.com/">GoatCounter</a>, which sets no cookies and keeps no personal data.</span>
     <span>Created by Netha Hussain. Coding done with Claude Opus 5.5.</span>
   </footer>
@@ -211,7 +211,7 @@ const CUTS = [0.25, 0.5, 0.75, 1], CUT_LABELS = ['Under 0.25', '0.25–0.5', '0.
 const seq = (v) => 'var(--seq-' + (1 + d3.bisectRight(CUTS, v)) + ')';
 const SEX = [{ key: 'Female', label: 'Women', color: 'var(--s1)' }, { key: 'Male', label: 'Men', color: 'var(--s2)' }, { key: 'Unknown', label: 'Unknown', color: 'var(--chart-muted)' }];
 const share = (r) => r.Female / Math.max(1, r.Female + r.Male);
-const list = (a) => a.join(', ').replace(/, ([^,]*)$/, ' and $1');
+const list = (a) => (a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]);
 let D = null;
 
 function tipAt(tip, el, ev) {

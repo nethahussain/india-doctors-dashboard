@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NEET-PG 2026 Seat Allotment</title>
+<meta name="description" content="Who got which postgraduate medical seat in the NEET-PG 2026 All India Quota counselling, rounds 1 and 2: the ranks that filled each specialty, government, deemed and DNB seats, states, institutes and reserved categories.">
+<style>
+:root {
+  color-scheme: light;
+  --bg: #fcfcfb; --fg: #0b0b0b; --muted: #52514e; --panel: #f3f2ee; --line: #e2e1dc; --border: #d6d5cf;
+  --pop: #ffffff; --pop-shadow: 0 4px 16px rgba(0,0,0,.10);
+  --axis: #b9b8b1; --grid: #e2e1dc; --chart-muted: #b4b3ac;
+  --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --s4: #eda100; --s5: #e87ba4;
+  --seq-1: #cde2fb; --seq-2: #86b6ef; --seq-3: #3987e5; --seq-4: #1c5cab; --seq-5: #0d366b;
+  --warn-bg: #fdf3dc; --warn-line: #f0d48f; --warn-ink: #9a6400;
+  --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --cap: 0.8125rem; --r: 8px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #1a1a19; --fg: #f0efec; --muted: #c3c2b7; --panel: #242423; --line: #383835; --border: #45443f;
+    --pop: #2a2a28; --pop-shadow: 0 4px 16px rgba(0,0,0,.45);
+    --axis: #5c5b55; --grid: #383835; --chart-muted: #6e6d66;
+    --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --s5: #d55181;
+    --warn-bg: #33290f; --warn-line: #6b5419; --warn-ink: #f0c25a;
+    --seq-1: #184f95; --seq-2: #256abf; --seq-3: #3987e5; --seq-4: #6da7ec; --seq-5: #b7d3f6;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #1a1a19; --fg: #f0efec; --muted: #c3c2b7; --panel: #242423; --line: #383835; --border: #45443f;
+  --pop: #2a2a28; --pop-shadow: 0 4px 16px rgba(0,0,0,.45);
+  --axis: #5c5b55; --grid: #383835; --chart-muted: #6e6d66;
+  --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --s5: #d55181;
+  --warn-bg: #33290f; --warn-line: #6b5419; --warn-ink: #f0c25a;
+  --seq-1: #184f95; --seq-2: #256abf; --seq-3: #3987e5; --seq-4: #6da7ec; --seq-5: #b7d3f6;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--fg); }
+body { font-family: var(--sans); line-height: 1.5; }
+a { color: inherit; }
+.site { max-width: 1040px; margin: 0 auto; padding: 32px 16px 48px; display: flex; flex-direction: column; gap: 40px; }
+.head { display: flex; flex-direction: column; gap: 8px; }
+.head h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(1.8rem, 4vw, 2.5rem); margin: 0; text-wrap: balance; }
+.crumb { font-size: var(--cap); color: var(--muted); margin: 0; }
+.lede, .say { margin: 0; max-width: 72ch; line-height: 1.55; }
+.warn { display: flex; gap: 10px; align-items: flex-start; max-width: 76ch; margin: 0; padding: 10px 14px; border-radius: var(--r);
+  background: var(--warn-bg); border: 1px solid var(--warn-line); font-size: var(--cap); line-height: 1.5; }
+.warn svg { flex: none; width: 18px; height: 18px; margin-top: 1px; color: var(--warn-ink); }
+.warn b { font-weight: 600; }
+.note { color: var(--muted); font-size: var(--cap); line-height: 1.5; max-width: 76ch; margin: 0; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 16px; }
+.tile { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: 16px; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.tile .v { font-family: var(--serif); font-size: 2rem; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.tile .l { color: var(--muted); font-size: var(--cap); line-height: 1.4; }
+section { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+h2 { font-size: 1.25rem; font-weight: 600; margin: 0; text-wrap: balance; }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: var(--cap); color: var(--muted); list-style: none; padding: 0; margin: 0; }
+.sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+.chart { position: relative; }
+.chart svg { display: block; overflow: visible; }
+.chart svg text { fill: var(--muted); font-size: var(--cap); font-family: var(--sans); }
+.chart svg text.val { fill: var(--fg); font-variant-numeric: tabular-nums; }
+.chart svg text.strong { fill: var(--fg); font-weight: 600; }
+.chart .domain { stroke: var(--axis); }
+.chart .tick line { stroke: var(--grid); }
+.chart .st { stroke: var(--bg); stroke-width: 0.75; }
+.chart .st.none { fill: var(--panel); stroke: var(--axis); stroke-dasharray: 2,2; }
+.chart .st.on { stroke: var(--fg); stroke-width: 1.5; }
+.tip { position: absolute; pointer-events: none; background: var(--pop); border: 1px solid var(--border); box-shadow: var(--pop-shadow); border-radius: var(--r); padding: 8px 10px; font-size: var(--cap); line-height: 1.5; white-space: nowrap; z-index: 5; }
+.tip .tt { font-weight: 600; margin-bottom: 2px; }
+.tip b { font-variant-numeric: tabular-nums; }
+.grid2 { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 40px; align-items: start; }
+@media (max-width: 760px) { .grid2 { grid-template-columns: minmax(0, 1fr); gap: 16px; } }
+.pick { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.pick label { font-size: var(--cap); color: var(--muted); }
+.pick select { font: inherit; color: var(--fg); background: var(--panel); border: 1px solid var(--border); border-radius: var(--r); padding: 6px 10px; min-height: 40px; max-width: 100%; }
+.pick select:focus-visible, .seg button:focus-visible { outline: 2px solid var(--fg); outline-offset: 1px; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; }
+.seg button { font: inherit; font-size: var(--cap); background: transparent; color: var(--muted); border: 0; padding: 6px 12px; min-height: 36px; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--panel); color: var(--fg); font-weight: 600; }
+.row { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; }
+details summary { cursor: pointer; font-weight: 600; }
+details ul { margin: 8px 0 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 4px; max-width: 76ch; line-height: 1.5; }
+table.data { border-collapse: collapse; font-size: var(--cap); width: 100%; font-variant-numeric: tabular-nums; }
+table.data th, table.data td { text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--line); }
+table.data th:first-child, table.data td:first-child { text-align: left; }
+.tablewrap { overflow-x: auto; }
+.foot { border-top: 1px solid var(--line); padding-top: 16px; color: var(--muted); font-size: var(--cap); display: flex; flex-direction: column; gap: 6px; }
+td.num, th.num { text-align: right; }
+table.data td.name { text-align: left; white-space: normal; min-width: 220px; }
+#inst-table td:nth-child(2), #inst-table td:nth-child(3), #inst-table th:nth-child(2), #inst-table th:nth-child(3) { text-align: left; }
+.fail { color: var(--muted); font-size: var(--cap); }
+@media (max-width: 520px) { .tile .v { font-size: 1.6rem; } .tip { white-space: normal; max-width: 240px; } .pick select { width: 100%; } }
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+</head>
+<body>
+<main class="site">
+  <header class="head">
+    <p class="crumb"><a href="../">Doctors dashboard</a> · <a href="../dentists/">Dentists</a> · <a href="../vets/">Veterinarians</a> · NEET-PG seats</p>
+    <h1>NEET-PG 2026: Who Got Which Seat</h1>
+    <p class="lede" id="lede">Loading…</p>
+  </header>
+
+  <p class="warn" role="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg><span><b>All India Quota only, after two of four rounds.</b> These are the seats the Medical Counselling Committee allots: half of the seats in government medical colleges, all seats in central and deemed universities, and DNB seats in hospitals. The other half of government seats are filled by each state's own counselling, and AIIMS, PGIMER and JIPMER admit through a separate exam (INI-CET), so neither appears here. Round 3 and a stray-vacancy round are still to come, and some candidates allotted in round 2 will not join.</span></p>
+
+  <div class="tiles" id="tiles"></div>
+
+  <section>
+    <h2>Which specialties fill first</h2>
+    <p class="say" id="spec-say"></p>
+    <ul class="legend" aria-label="Legend">
+      <li><span class="sw" style="background: var(--chart-muted); height: 2px; vertical-align: 3px"></span>First to last rank given a seat</li>
+      <li><span class="sw" style="background: var(--s1)"></span>Middle half of ranks</li>
+      <li><span class="sw" style="background: var(--bg); border: 2px solid var(--fg); border-radius: 50%"></span>Median rank</li>
+    </ul>
+    <div class="chart" id="spec-chart"></div>
+    <p class="note">All India Rank of the candidates holding Open-category All India Quota seats in government colleges after round 2, for MD and MS courses; specialties with at least 20 such seats. Rank is on a logarithmic scale, so each step to the right is ten times further down the merit list. Reserved-category seats, deemed universities and DNB hospitals fill at different ranks and are left out. The last rank may move when round 3 fills the seats left over.</p>
+  </section>
+
+  <section>
+    <h2>What the top ranks chose</h2>
+    <p class="say" id="band-say"></p>
+    <ul class="legend" id="band-legend" aria-label="Legend"></ul>
+    <div class="chart" id="band-chart"></div>
+    <p class="note">Specialty of the seat held after round 2, grouped by All India Rank. Each bar is 100% of the seats taken by that rank band; the number on the right is how many seats that is. Point at or tap a bar for the counts.</p>
+  </section>
+
+  <section>
+    <h2>Government, deemed or DNB</h2>
+    <p class="say" id="group-say"></p>
+    <ul class="legend" id="group-legend" aria-label="Legend"></ul>
+    <div class="chart" id="group-chart"></div>
+    <p class="note">Government college: All India Quota seats in government medical colleges, plus central and university quotas (Delhi University, IP University, AMU, BHU and Armed Forces). Deemed university: paid seats, including NRI and minority quotas. DNB: Diplomate of National Board courses in hospitals accredited by the National Board of Examinations; DNB diploma courses take two years.</p>
+  </section>
+
+  <section>
+    <h2>Seats by state</h2>
+    <p class="say" id="state-say"></p>
+    <ul class="legend" id="map-legend" aria-label="Legend"></ul>
+    <div class="grid2">
+      <div class="chart" id="map"></div>
+      <div class="chart" id="state-bars"></div>
+    </div>
+    <p class="note">State of the institute, from its address in the allotment list. The map shows All India Quota seats held after round 2 per million people (projected population, 1 July 2026); the bars show the number of seats by type. States with large deemed universities, such as Puducherry, Karnataka and Tamil Nadu, have many more All India Quota seats.</p>
+  </section>
+
+  <section>
+    <h2>The most sought-after institutes</h2>
+    <p class="say" id="inst-say"></p>
+    <div class="tablewrap" id="inst-table"></div>
+    <p class="note">Institutes with at least 25 All India Quota seats held after round 2, sorted by the median All India Rank of those holding them. A low median means the institute filled with high-ranking candidates across its courses; institutes offering mostly sought-after specialties rank higher.</p>
+  </section>
+
+  <section>
+    <h2>From round 1 to round 2</h2>
+    <p class="say" id="round-say"></p>
+    <div class="chart" id="round-chart"></div>
+    <p class="note">What happened to the candidates allotted a seat in round 1, from the round-2 result. Candidates who joined their round-1 seat could ask to be moved up ("upgraded") in round 2. Those who did not join, or gave the seat back, lost it, but could take part in round 2 again.</p>
+  </section>
+
+  <section>
+    <h2>Reserved categories</h2>
+    <p class="say" id="cat-say"></p>
+    <ul class="legend" aria-label="Legend">
+      <li><span class="sw" style="background: var(--s1)"></span>On an Open seat</li>
+      <li><span class="sw" style="background: var(--s2)"></span>On a seat reserved for their category</li>
+    </ul>
+    <div class="chart" id="cat-chart"></div>
+    <p class="note">Seats held after round 2, by the candidate's own category and the category of the seat. In the All India Quota, 15% of seats are reserved for Scheduled Castes, 7.5% for Scheduled Tribes, 27% for Other Backward Classes (non-creamy layer) and 10% for Economically Weaker Sections; candidates from these groups who rank high enough take Open seats. Persons with disabilities are counted in their category.</p>
+  </section>
+
+  <section>
+    <h2>The numbers, by specialty</h2>
+    <div class="tablewrap" id="table"></div>
+    <p class="note">Seats held after round 2, all quotas. The rank columns are for Open-category All India Quota seats in government colleges, MD and MS only.</p>
+  </section>
+
+  <section>
+    <details>
+      <summary>About the data</summary>
+      <ul>
+        <li>Source: the Medical Counselling Committee (MCC) of the Directorate General of Health Services, which runs All India Quota counselling for postgraduate medical seats. Its round-1 allotment list (23 October 2026) and its final round-2 result (20 November 2026) were downloaded from mcc.nic.in in December 2026. The round-2 result repeats each candidate's round-1 seat and says whether they joined it.</li>
+        <li>The lists give each candidate's All India Rank, roll number, category and allotted seat. No names are published. The roll numbers were dropped when the lists were read, and only totals are shown here.</li>
+        <li>"Seat after round 2" is the round-2 seat for candidates allotted, upgraded or retained in round 2, and otherwise the round-1 seat for those who joined it and did not get a new one. It does not yet show who actually joined their round-2 seat.</li>
+        <li>Specialties group MD, MS, DNB and diploma courses of the same subject (for example MD General Medicine, DNB General Medicine). The four direct six-year courses (cardiothoracic surgery, neurosurgery, paediatric surgery and plastic surgery) are DNB courses in hospitals.</li>
+        <li>States come from the institute's PIN code or address; a few institutes listed without either were placed by their town.</li>
+        <li>Populations: projections for 1 July 2026 from the Report of the Technical Group on Population Projections (National Commission on Population, 2020).</li>
+        <li>The tables behind the charts are in the <a href="https://github.com/nethahussain/india-doctors-dashboard/tree/main/neetpg/data">data folder</a>.</li>
+      </ul>
+    </details>
+  </section>
+
+  <footer class="foot">
+    <span>Source: <a href="https://mcc.nic.in/pg-medical-counselling/">Medical Counselling Committee, PG Medical Counselling 2026</a>, rounds 1 and 2, downloaded December 2026.</span>
+    <span>See also the dashboards of <a href="../">doctors</a>, <a href="../dentists/">dentists</a> and <a href="../vets/">veterinarians</a> on India's registers.</span>
+    <span>Visits are counted with <a href="https://www.goatcounter.com/">GoatCounter</a>, which sets no cookies and keeps no personal data.</span>
+    <span>Created by Netha Hussain. Coding done with Claude Opus 5.5.</span>
+  </footer>
+</main>
+
+<script>
+const fmt = d3.format(','), f1 = d3.format('.1f'), pct = d3.format('.0%');
+const list = (a) => (a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]);
+const GROUPS = [
+  { key: 'Government college', label: 'Government college', color: 'var(--s1)' },
+  { key: 'Deemed university', label: 'Deemed university', color: 'var(--s2)' },
+  { key: 'DNB hospital', label: 'DNB, hospital', color: 'var(--s3)' },
+  { key: 'DNB diploma', label: 'DNB diploma', color: 'var(--s4)' },
+];
+const SPEC_COLORS = ['var(--s1)', 'var(--s2)', 'var(--s3)', 'var(--s4)', 'var(--s5)'];
+const CUTS = [10, 20, 40, 80], CUT_LABELS = ['Under 10', '10–20', '20–40', '40–80', '80 or more'];
+const seq = (v) => 'var(--seq-' + (1 + d3.bisectRight(CUTS, v)) + ')';
+let D = null;
+
+function tipAt(tip, el, ev) {
+  const b = el.getBoundingClientRect(), t = tip.node().getBoundingClientRect();
+  let x = ev.clientX - b.left + 14, y = ev.clientY - b.top + 14;
+  if (x + t.width > b.width) x = Math.max(0, ev.clientX - b.left - t.width - 14);
+  tip.style('left', x + 'px').style('top', y + 'px');
+}
+function fillTip(tip, title, lines) {
+  tip.attr('hidden', null).html('');
+  tip.append('div').attr('class', 'tt').text(title);
+  for (const l of lines) {
+    const d = tip.append('div');
+    if (l.color) d.append('span').attr('class', 'sw').style('background', l.color);
+    d.append('span').text(l.text + ' ');
+    d.append('b').text(l.value);
+  }
+}
+function legend(sel, items) {
+  d3.select(sel).selectAll('li').data(items).join('li').html('')
+    .call((s) => { s.append('span').attr('class', 'sw').style('background', (d) => d.color); s.append('span').text((d) => d.label); });
+}
+
+function hbars(el, rows, o) {
+  el.replaceChildren();
+  const W = Math.max(280, el.clientWidth), rowH = o.rowH || 24, f = o.fmt || fmt;
+  const probe = d3.select(el).append('svg').attr('width', 0).attr('height', 0);
+  let lw = 0, vw = 0;
+  for (const r of rows) {
+    lw = Math.max(lw, probe.append('text').text(r.label).node().getComputedTextLength());
+    vw = Math.max(vw, probe.append('text').text(r.valText || f(r.total)).node().getComputedTextLength());
+  }
+  probe.remove();
+  const m = { t: 4, b: 4, l: Math.min(Math.ceil(lw) + 10, Math.round(W * 0.45)), r: Math.ceil(vw) + 10 };
+  const H = m.t + m.b + rowH * rows.length;
+  const x = d3.scaleLinear().domain([0, o.max || d3.max(rows, (r) => r.total) || 1]).range([m.l, W - m.r]);
+  const y = d3.scaleBand().domain(rows.map((r) => r.label)).range([m.t, H - m.b]).paddingInner(0.25);
+  const svg = d3.select(el).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img').attr('aria-label', o.aria);
+  svg.append('g').selectAll('text').data(rows).join('text').attr('x', m.l - 6).attr('y', (r) => y(r.label) + y.bandwidth() / 2).attr('dy', '0.32em')
+    .attr('text-anchor', 'end').attr('class', (r) => (r.strong ? 'strong' : null)).text((r) => r.label)
+    .each(function (r) { let t = r.label; while (t.length > 4 && this.getComputedTextLength() > m.l - 8) { t = t.slice(0, -1); this.textContent = t.trimEnd() + '…'; } });
+  const g = svg.append('g');
+  for (const r of rows) {
+    let x0 = 0;
+    for (const s of o.series) {
+      const v = r.parts[s.key] || 0;
+      if (!v) continue;
+      const w = x(x0 + v) - x(x0);
+      g.append('rect').attr('x', x(x0)).attr('y', y(r.label)).attr('height', y.bandwidth()).attr('width', Math.max(0, w - (w > 3 ? 2 : 0)))
+        .attr('rx', 2).style('fill', r.color || s.color);
+      x0 += v;
+    }
+    g.append('text').attr('class', 'val').attr('x', x(o.max ? o.max : r.total) + 6).attr('y', y(r.label) + y.bandwidth() / 2).attr('dy', '0.32em').text(r.valText || f(r.total));
+  }
+  const tip = d3.select(el).append('div').attr('class', 'tip').attr('hidden', '');
+  svg.append('g').selectAll('rect').data(rows).join('rect').attr('x', 0).attr('width', W)
+    .attr('y', (r) => y(r.label) - (y.step() - y.bandwidth()) / 2).attr('height', y.step()).attr('fill', 'transparent')
+    .on('pointerenter pointermove', function (ev, r) { fillTip(tip, r.title || r.label, r.tip); tipAt(tip, el, ev); })
+    .on('pointerleave', (ev) => { if (ev.pointerType !== 'touch') tip.attr('hidden', ''); });
+}
+
+function stateMap(el, valueOf, colorOf, tipOf, aria) {
+  el.replaceChildren();
+  const W = Math.max(260, el.clientWidth), pad = 4;
+  const proj = d3.geoMercator().fitWidth(W - 2 * pad, D.geo);
+  const b = d3.geoPath(proj).bounds(D.geo);
+  const H = Math.ceil(b[1][1] - b[0][1]) + 2 * pad;
+  proj.fitExtent([[pad, pad], [W - pad, H - pad]], D.geo);
+  const path = d3.geoPath(proj);
+  const svg = d3.select(el).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img').attr('aria-label', aria);
+  const tip = d3.select(el).append('div').attr('class', 'tip').attr('hidden', '');
+  svg.append('g').selectAll('path').data(D.geo.features).join('path').attr('d', path)
+    .attr('class', (f) => 'st' + (valueOf(f) == null ? ' none' : ''))
+    .style('fill', (f) => (valueOf(f) == null ? null : colorOf(valueOf(f))))
+    .on('pointerenter pointermove', function (ev, f) { d3.select(this).classed('on', true).raise(); fillTip(tip, f.properties.name, tipOf(f)); tipAt(tip, el, ev); })
+    .on('pointerleave', function (ev) { d3.select(this).classed('on', false); if (ev.pointerType !== 'touch') tip.attr('hidden', ''); });
+}
+
+// ---- tiles and lede
+function tiles() {
+  const S = D.summary, top100 = S.top100_specialty, top100n = d3.sum(Object.values(top100));
+  const gm = D.spec.find((r) => r.specialty === 'General Medicine'), rad = D.spec.find((r) => r.specialty === 'Radiology');
+  const t = [
+    [fmt(S.seats_after_round2), 'All India Quota seats held after round 2'],
+    [fmt(top100['General Medicine']) + ' of ' + fmt(top100n), 'Top-100 rankers in this counselling who took General Medicine'],
+    [fmt(rad.gov_open_median), 'Median rank of those on Open government seats in Radiology, the most sought-after specialty'],
+    [fmt(S.round1_status['Not Reported']), 'Candidates who did not join their round-1 seat'],
+  ];
+  d3.select('#tiles').selectAll('.tile').data(t).join('div').attr('class', 'tile').html('')
+    .call((s) => { s.append('div').attr('class', 'v').text((d) => d[0]); s.append('div').attr('class', 'l').text((d) => d[1]); });
+  document.getElementById('lede').textContent = 'After MBBS, doctors in India compete for postgraduate seats through a single exam, NEET-PG, and choose seats in the order of their All India Rank. ' +
+    'The Medical Counselling Committee has published the result of each round of the 2026 All India Quota counselling, listing every allotted rank with its college, course and category. ' +
+    'After two rounds, ' + fmt(S.seats_after_round2) + ' candidates hold a seat, in ' + fmt(S.institutes) + ' institutes. This page shows which specialties and institutes the highest ranks chose, and how the seats were shared.';
+}
+
+// ---- rank range by specialty (log scale)
+function specChart() {
+  const el = document.getElementById('spec-chart');
+  el.replaceChildren();
+  const rows = D.spec.filter((r) => r.gov_open_seats >= 20).sort((a, b) => a.gov_open_median - b.gov_open_median);
+  const W = Math.max(300, el.clientWidth), rowH = 26;
+  const probe = d3.select(el).append('svg').attr('width', 0).attr('height', 0);
+  let lw = 0;
+  for (const r of rows) lw = Math.max(lw, probe.append('text').text(r.specialty).node().getComputedTextLength());
+  probe.remove();
+  const m = { t: 8, r: 16, b: 30, l: Math.min(Math.ceil(lw) + 12, Math.round(W * 0.4)) };
+  const H = m.t + m.b + rowH * rows.length;
+  const x = d3.scaleLog().domain([1, 200000]).range([m.l, W - m.r]).clamp(true);
+  const y = d3.scaleBand().domain(rows.map((r) => r.specialty)).range([m.t, H - m.b]).paddingInner(0.3);
+  const svg = d3.select(el).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img')
+    .attr('aria-label', 'For each specialty, the range of All India Ranks that took Open government seats, on a log scale, sorted by median rank. Radiology, General Medicine and Dermatology fill with the highest ranks; Anatomy, Physiology and Biochemistry with the lowest.');
+  const ticks = W < 520 ? [1, 100, 10000] : [1, 10, 100, 1000, 10000, 100000];
+  svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).tickValues(ticks).tickFormat(fmt).tickSize(-(H - m.b - m.t)))
+    .call((g) => g.select('.domain').remove());
+  svg.append('text').attr('x', W - m.r).attr('y', H - 2).attr('text-anchor', 'end').text('All India Rank →');
+  svg.append('g').selectAll('text').data(rows).join('text').attr('x', m.l - 8).attr('y', (r) => y(r.specialty) + y.bandwidth() / 2).attr('dy', '0.32em')
+    .attr('text-anchor', 'end').text((r) => r.specialty);
+  const g = svg.append('g');
+  for (const r of rows) {
+    const cy = y(r.specialty) + y.bandwidth() / 2;
+    g.append('line').attr('x1', x(r.gov_open_best)).attr('x2', x(r.gov_open_last)).attr('y1', cy).attr('y2', cy).style('stroke', 'var(--chart-muted)').style('stroke-width', 2).attr('stroke-linecap', 'round');
+    g.append('rect').attr('x', x(r.gov_open_p25)).attr('width', Math.max(2, x(r.gov_open_p75) - x(r.gov_open_p25))).attr('y', cy - 5).attr('height', 10).attr('rx', 2).style('fill', 'var(--s1)');
+    g.append('circle').attr('cx', x(r.gov_open_median)).attr('cy', cy).attr('r', 4.5).style('fill', 'var(--bg)').style('stroke', 'var(--fg)').style('stroke-width', 2);
+  }
+  const tip = d3.select(el).append('div').attr('class', 'tip').attr('hidden', '');
+  svg.append('g').selectAll('rect').data(rows).join('rect').attr('x', 0).attr('width', W)
+    .attr('y', (r) => y(r.specialty) - (y.step() - y.bandwidth()) / 2).attr('height', y.step()).attr('fill', 'transparent')
+    .on('pointerenter pointermove', function (ev, r) {
+      fillTip(tip, r.specialty, [{ text: 'Open government seats', value: fmt(r.gov_open_seats) }, { text: 'Best rank', value: fmt(r.gov_open_best) },
+        { text: 'Median rank', value: fmt(r.gov_open_median) }, { text: 'Middle half', value: fmt(r.gov_open_p25) + '–' + fmt(r.gov_open_p75) }, { text: 'Last rank', value: fmt(r.gov_open_last) }]);
+      tipAt(tip, el, ev);
+    })
+    .on('pointerleave', (ev) => { if (ev.pointerType !== 'touch') tip.attr('hidden', ''); });
+  const first = rows.slice(0, 3), last = rows.slice(-3).reverse();
+  document.getElementById('spec-say').textContent = 'Specialties are chosen in a clear order. ' + list(first.map((r) => r.specialty + ' (median rank ' + fmt(r.gov_open_median) + ')')) +
+    ' fill first: half of their Open government seats went to candidates in roughly the top ' + fmt(Math.ceil(d3.max(first, (r) => r.gov_open_median) / 1000) * 1000) + '. ' +
+    'Clinical specialties such as surgery, obstetrics and paediatrics follow, and the subjects taught in the first years of medical college come last: ' +
+    list(last.map((r) => r.specialty + ' (' + fmt(r.gov_open_median) + ')')) + '.';
+}
+
+// ---- 100% stacked bars by rank band
+function bandBars(elId, rows, series, aria) {
+  hbars(document.getElementById(elId), rows.map((r) => ({ label: r.band, total: 1, valText: fmt(r.seats),
+    parts: Object.fromEntries(series.map((s) => [s.key, r[s.key] / r.seats])), title: 'Ranks ' + r.band,
+    tip: [{ text: 'Seats', value: fmt(r.seats) }, ...series.map((s) => ({ text: s.label, value: fmt(r[s.key]) + ' (' + pct(r[s.key] / r.seats) + ')', color: s.color }))] })),
+    { series, max: 1, rowH: 26, aria });
+}
+function bands() {
+  const cols = D.bandSpec.columns.filter((c) => c !== 'band' && c !== 'seats');
+  const series = cols.map((c, i) => ({ key: c, label: c, color: c === 'Other' ? 'var(--chart-muted)' : SPEC_COLORS[i] }));
+  legend('#band-legend', series);
+  bandBars('band-chart', D.bandSpec, series, 'Stacked bars for each band of All India Rank showing the share of seats in each specialty. General Medicine and Radiology dominate the top ranks.');
+  const t = D.bandSpec.slice(0, 3), tn = d3.sum(t, (r) => r.seats);
+  const gm = d3.sum(t, (r) => r['General Medicine']), rad = d3.sum(t, (r) => r.Radiology), derm = d3.sum(t, (r) => r.Dermatology);
+  document.getElementById('band-say').textContent = 'Of the ' + fmt(tn) + ' candidates ranked in the top 1,000 who took an All India Quota seat, ' + pct(gm / tn) + ' chose General Medicine, ' +
+    pct(rad / tn) + ' Radiology and ' + pct(derm / tn) + ' Dermatology. Further down the list the choices spread out across many more specialties. ' +
+    'The top 1,000 ranks are not all here: some took state-quota seats or joined AIIMS and other institutes through INI-CET.';
+}
+function groups() {
+  legend('#group-legend', GROUPS);
+  bandBars('group-chart', D.bandGroup, GROUPS, 'Stacked bars for each band of All India Rank showing the share of government, deemed university, DNB and DNB diploma seats.');
+  const S = D.summary.groups, n = d3.sum(Object.values(S));
+  const top = D.bandGroup.slice(0, 3), topGov = d3.sum(top, (r) => r['Government college']) / d3.sum(top, (r) => r.seats);
+  const low = D.bandGroup[D.bandGroup.length - 1];
+  document.getElementById('group-say').textContent = 'Of the ' + fmt(n) + ' seats, ' + pct(S['Government college'] / n) + ' are in government colleges, ' + pct(S['Deemed university'] / n) +
+    ' in deemed universities and ' + pct((S['DNB hospital'] + S['DNB diploma']) / n) + ' are DNB seats in hospitals. Almost every top-1,000 candidate (' + pct(topGov) + ') chose a government college. ' +
+    'Deemed universities charge much higher fees, and their seats go to lower ranks: ' + pct(low['Deemed university'] / low.seats) + ' of the seats held by candidates ranked below ' + low.band.replace('Over ', '') + ' are in deemed universities.';
+}
+
+// ---- states
+function stateRow(name) {
+  if (name === 'Jammu & Kashmir and Ladakh') {
+    const a = D.by.get('Jammu & Kashmir'), b = D.by.get('Ladakh');
+    if (!a && !b) return null;
+    const n = (a ? a.seats : 0) + (b ? b.seats : 0), p = (a ? a.population_2026 : 0) + (b ? b.population_2026 : 0);
+    return { state: name, seats: n, population_2026: p, per_million: n / p * 1e6 };
+  }
+  return D.by.get(name) || null;
+}
+function states() {
+  stateMap(document.getElementById('map'), (f) => stateRow(f.properties.name)?.per_million ?? null, seq,
+    (f) => { const r = stateRow(f.properties.name); return r ? [{ text: 'Seats per million people', value: f1(r.per_million), color: seq(r.per_million) }, { text: 'Seats', value: fmt(r.seats) }] : [{ text: 'No seats', value: '' }]; },
+    'Map of India with each state shaded by All India Quota postgraduate seats held after round 2 per million people.');
+  legend('#map-legend', CUT_LABELS.map((l, i) => ({ label: l, color: 'var(--seq-' + (i + 1) + ')' })));
+  const rows = D.states.filter((r) => r.seats >= 50);
+  hbars(document.getElementById('state-bars'), rows.map((r) => ({ label: r.state, total: r.seats, parts: r,
+    tip: [{ text: 'Seats', value: fmt(r.seats) }, ...GROUPS.map((s) => ({ text: s.label, value: fmt(r[s.key]), color: s.color })), { text: 'Per million people', value: f1(r.per_million) }] })),
+    { series: GROUPS, rowH: 20, aria: 'Stacked bars of All India Quota seats held after round 2 in each state, by seat type.' });
+  const big = D.states.filter((r) => r.population_2026 >= 20e6).sort((a, b) => b.per_million - a.per_million);
+  const up = D.by.get('Uttar Pradesh'), bi = D.by.get('Bihar');
+  document.getElementById('state-say').textContent = D.states[0].state + ' has the most All India Quota seats (' + fmt(D.states[0].seats) + '), followed by ' +
+    list(D.states.slice(1, 3).map((r) => r.state + ' (' + fmt(r.seats) + ')')) + '. Per person, Delhi and the large southern states have by far the most. ' +
+    'Bihar has ' + f1(bi.per_million) + ' seats per million people and Uttar Pradesh ' + f1(up.per_million) + ', against ' + list(big.slice(0, 3).map((r) => r.state + ' ' + f1(r.per_million))) + '.';
+}
+
+// ---- institutes
+function institutes() {
+  const rows = D.inst.slice(0, 15);
+  const short = (s) => (s.startsWith('Atal Bihari') ? 'ABVIMS and Dr. RML Hospital, New Delhi' : s.split(',').slice(0, 2).join(',').replace(/\s+/g, ' ').trim());
+  const t = d3.select('#inst-table').html('').append('table').attr('class', 'data');
+  t.append('thead').append('tr').selectAll('th').data(['Institute', 'State', 'Type', 'Seats', 'Best rank', 'Median rank']).join('th').text((d) => d);
+  t.append('tbody').selectAll('tr').data(rows).join('tr').html('')
+    .call((tr) => tr.selectAll('td').data((r) => [short(r.institute), r.state, r.type === 'DNB hospital' ? 'DNB hospital' : r.type, fmt(r.seats), fmt(r.best_rank), fmt(r.median_rank)]).join('td')
+      .attr('class', (d, i) => (i === 0 ? 'name' : null)).text((d) => d));
+  const gov = rows.filter((r) => r.type === 'Government college').length;
+  document.getElementById('inst-say').textContent = 'Among institutes with at least 25 seats, ' + list(rows.slice(0, 3).map((r) => short(r.institute))) + ' filled with the highest-ranked candidates. ' +
+    gov + ' of the top 15 are government colleges; the rest are private hospitals offering DNB courses. Colleges in Delhi, Mumbai and Chennai, and Kerala’s two oldest medical colleges, take most of the places.';
+}
+
+// ---- round 1 to round 2
+function rounds() {
+  const get = (a, b) => d3.sum(D.rounds.filter((r) => r.round1_status === a && (b == null || r.round2_result === b)), (r) => r.candidates);
+  const kept = get('Reported', 'Retained') + get('Reported', 'Did not opt for Upgradation.') + get('Reported', 'Not Allotted.');
+  const rows = [
+    { label: 'Joined and kept the seat', total: kept, color: 'var(--s1)' },
+    { label: 'Joined, then upgraded in round 2', total: get('Reported', 'Upgraded'), color: 'var(--s3)' },
+    { label: 'Did not join', total: get('Not Reported'), color: 'var(--s2)' },
+    { label: 'Joined, then gave the seat back', total: get('Seat Surrendered'), color: 'var(--s4)' },
+  ];
+  const r1 = D.summary.round1_allotted;
+  hbars(document.getElementById('round-chart'), rows.map((r) => ({ ...r, parts: { v: r.total }, tip: [{ text: 'Candidates', value: fmt(r.total) }, { text: 'Share of round-1 allotments', value: pct(r.total / r1) }] })),
+    { series: [{ key: 'v', color: 'var(--s1)' }], rowH: 28, aria: 'Bars of what happened to candidates allotted a seat in round 1.' });
+  const nr = get('Not Reported'), nrFresh = get('Not Reported', 'Fresh Allotted in 2nd Round');
+  const fresh = d3.sum(D.rounds.filter((r) => r.round2_result === 'Fresh Allotted in 2nd Round'), (r) => r.candidates);
+  const newc = get('No round-1 seat', 'Fresh Allotted in 2nd Round');
+  document.getElementById('round-say').textContent = 'Round 1 allotted ' + fmt(r1) + ' seats. ' + pct(nr / r1) + ' of those candidates (' + fmt(nr) + ') did not join. Candidates often pass up a seat to wait for their state’s counselling or a later round; ' +
+    fmt(nrFresh) + ' of these got a different seat in round 2. ' + fmt(get('Reported', 'Upgraded')) + ' joined and then moved to a seat they preferred. In all, round 2 made ' + fmt(fresh) + ' fresh allotments, ' + fmt(newc) + ' of them to candidates who had no seat in round 1.';
+}
+
+// ---- categories
+function categories() {
+  const NAMES = { General: 'General', EWS: 'EWS', OBC: 'OBC (non-creamy layer)', SC: 'Scheduled Castes', ST: 'Scheduled Tribes' };
+  const rows = D.cat.map((r) => ({ label: NAMES[r.candidate_category], total: r.seats, parts: { open: r.on_Open_seat, res: r.seats - r.on_Open_seat },
+    tip: [{ text: 'Seats', value: fmt(r.seats) }, { text: 'On an Open seat', value: fmt(r.on_Open_seat) + ' (' + pct(r.on_Open_seat / r.seats) + ')', color: 'var(--s1)' },
+      ...(r.candidate_category === 'General' ? [] : [{ text: 'On a reserved seat', value: fmt(r.seats - r.on_Open_seat), color: 'var(--s2)' }])] }));
+  hbars(document.getElementById('cat-chart'), rows, { series: [{ key: 'open', color: 'var(--s1)' }, { key: 'res', color: 'var(--s2)' }], rowH: 28,
+    aria: 'Stacked bars of seats held by each category of candidate, split into Open seats and reserved seats.' });
+  const open = d3.sum(D.cat, (r) => r.on_Open_seat), gen = D.cat.find((r) => r.candidate_category === 'General');
+  const obc = D.cat.find((r) => r.candidate_category === 'OBC'), ews = D.cat.find((r) => r.candidate_category === 'EWS');
+  document.getElementById('cat-say').textContent = 'Open seats are open to everyone by rank. Of the ' + fmt(open) + ' Open seats held after round 2, ' + pct(gen.on_Open_seat / open) + ' went to General-category candidates, ' +
+    pct(obc.on_Open_seat / open) + ' to OBC candidates and ' + pct(ews.on_Open_seat / open) + ' to EWS candidates who ranked high enough. Almost half of OBC candidates with a seat (' + pct(obc.on_Open_seat / obc.seats) + ') hold an Open one.';
+}
+
+function table() {
+  const rows = D.spec.filter((r) => r.specialty !== 'Other').sort((a, b) => b.seats - a.seats);
+  const cols = ['Specialty', 'Seats', 'Government', 'Deemed', 'DNB', 'DNB diploma', 'Open govt seats', 'Best rank', 'Median rank', 'Last rank'];
+  const t = d3.select('#table').html('').append('table').attr('class', 'data');
+  t.append('thead').append('tr').selectAll('th').data(cols).join('th').text((d) => d);
+  const n = (v) => (v == null || v === '' ? '–' : fmt(v));
+  t.append('tbody').selectAll('tr').data(rows).join('tr').html('')
+    .call((tr) => tr.selectAll('td').data((r) => [r.specialty, fmt(r.seats), fmt(r['Government college']), fmt(r['Deemed university']), fmt(r['DNB hospital']), fmt(r['DNB diploma']),
+      fmt(r.gov_open_seats), n(r.gov_open_best), n(r.gov_open_median), n(r.gov_open_last)]).join('td').text((d) => d));
+}
+
+function drawAll() { if (!D) return; tiles(); specChart(); bands(); groups(); states(); institutes(); rounds(); categories(); table(); }
+
+Promise.all(['specialty', 'band_specialty', 'band_group', 'states', 'institutes', 'rounds', 'category'].map((n) => d3.csv('data/' + n + '.csv', d3.autoType))
+  .concat([d3.json('data/summary.json'), d3.json('data/india_states.json')]))
+  .then(([spec, bandSpec, bandGroup, st, inst, rnds, cat, summary, geo]) => {
+    D = { spec, bandSpec, bandGroup, states: st, by: new Map(st.map((r) => [r.state, r])), inst, rounds: rnds, cat, summary, geo };
+    drawAll();
+  })
+  .catch((e) => { console.error(e); document.getElementById('lede').textContent = 'The data could not be loaded.'; });
+let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(drawAll, 150); });
+</script>
+<script data-goatcounter="https://nethahussain.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
