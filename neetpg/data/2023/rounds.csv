@@ -1,0 +1,14 @@
+round1_status,round2_result,candidates
+Reported,Kept round-1 seat,6589
+Not Reported,Fresh allotment,6274
+No round-1 seat,Fresh allotment,5773
+Not Reported,Not allotted,4233
+Reported,Upgraded,2968
+Not Reported,Did not fill choices,1218
+Reported,Did not fill choices,553
+Seat Surrendered,Not allotted,299
+Seat Surrendered,Did not fill choices,201
+Seat Surrendered,Fresh allotment,165
+Seat Cancelled,Fresh allotment,3
+Seat Cancelled,Not allotted,2
+Reported,Fresh allotment,1

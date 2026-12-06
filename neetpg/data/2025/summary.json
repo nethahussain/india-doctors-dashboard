@@ -1,0 +1,77 @@
+{
+ "year": 2025,
+ "round1_allotted": 26889,
+ "round2_rows": 35023,
+ "seats_after_round2": 28733,
+ "round1_status": {
+  "Reported": 13498,
+  "Not Reported": 12848,
+  "Seat Surrendered": 540,
+  "Seat Cancelled": 3
+ },
+ "round2_fresh": 15235,
+ "round2_upgraded": 5552,
+ "last_rank_with_seat": 138628,
+ "groups": {
+  "Government college": 13820,
+  "DNB hospital": 6775,
+  "Deemed university": 5753,
+  "DNB diploma": 2385
+ },
+ "degrees": {
+  "MD/MS": 19372,
+  "DNB": 6612,
+  "Direct 6-year": 193,
+  "DNB diploma": 2385,
+  "Diploma": 171
+ },
+ "open_seats_by_candidate_category": {
+  "General": 13503,
+  "OBC": 4806,
+  "EWS": 959,
+  "SC": 175,
+  "ST": 18
+ },
+ "candidate_categories": {
+  "General": 13503,
+  "OBC": 9158,
+  "EWS": 2445,
+  "SC": 2521,
+  "ST": 1106
+ },
+ "seat_categories": {
+  "Open": 19461,
+  "OBC": 4352,
+  "EWS": 1486,
+  "SC": 2346,
+  "ST": 1088
+ },
+ "pwd_candidates": 125,
+ "institutes": 2718,
+ "states_unidentified": 9,
+ "top100_specialty": {
+  "General Medicine": 41,
+  "Radiology": 35,
+  "General Surgery": 4,
+  "Dermatology": 3,
+  "Obstetrics & Gynaecology": 2,
+  "Nuclear Medicine": 1,
+  "Paediatrics": 1,
+  "Orthopaedics": 1,
+  "Ophthalmology": 1
+ },
+ "top1000_specialty": {
+  "General Medicine": 333,
+  "Radiology": 263,
+  "Dermatology": 58,
+  "General Surgery": 46,
+  "Obstetrics & Gynaecology": 36,
+  "Paediatrics": 32,
+  "Orthopaedics": 14,
+  "Nuclear Medicine": 12,
+  "Ophthalmology": 4,
+  "Psychiatry": 2,
+  "Anaesthesiology": 1,
+  "ENT": 1
+ }
+}

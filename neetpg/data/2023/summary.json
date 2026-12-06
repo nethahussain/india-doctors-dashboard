@@ -1,0 +1,72 @@
+{
+ "year": 2023,
+ "round1_allotted": 22506,
+ "round2_rows": 28279,
+ "seats_after_round2": 22326,
+ "round1_status": {
+  "Reported": 10111,
+  "Not Reported": 11725,
+  "Seat Surrendered": 665,
+  "Seat Cancelled": 5
+ },
+ "round2_fresh": 12216,
+ "round2_upgraded": 2968,
+ "last_rank_with_seat": 120571,
+ "groups": {
+  "Government college": 11803,
+  "DNB hospital": 4254,
+  "Deemed university": 4255,
+  "DNB diploma": 2014
+ },
+ "degrees": {
+  "MD/MS": 15891,
+  "DNB": 4122,
+  "Direct 6-year": 134,
+  "Diploma": 165,
+  "DNB diploma": 2014
+ },
+ "open_seats_by_candidate_category": {
+  "General": 9577,
+  "OBC": 3917,
+  "EWS": 761,
+  "SC": 176,
+  "ST": 14
+ },
+ "candidate_categories": {
+  "General": 9577,
+  "OBC": 7632,
+  "EWS": 1982,
+  "SC": 2185,
+  "ST": 950
+ },
+ "seat_categories": {
+  "Open": 14445,
+  "EWS": 1221,
+  "OBC": 3715,
+  "SC": 2009,
+  "ST": 936
+ },
+ "pwd_candidates": 106,
+ "institutes": 2128,
+ "states_unidentified": 2,
+ "top100_specialty": {
+  "General Medicine": 40,
+  "Radiology": 25,
+  "Dermatology": 5,
+  "Obstetrics & Gynaecology": 2,
+  "General Surgery": 2
+ },
+ "top1000_specialty": {
+  "General Medicine": 299,
+  "Radiology": 259,
+  "General Surgery": 45,
+  "Paediatrics": 40,
+  "Dermatology": 37,
+  "Obstetrics & Gynaecology": 27,
+  "Orthopaedics": 11,
+  "Psychiatry": 3,
+  "Ophthalmology": 2,
+  "Pharmacology": 1,
+  "Nuclear Medicine": 1
+ }
+}

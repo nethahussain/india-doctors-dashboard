@@ -1,0 +1,73 @@
+{
+ "year": 2020,
+ "round1_allotted": 13237,
+ "round2_rows": 17991,
+ "seats_after_round2": 13783,
+ "round1_status": {
+  "Reported": 6466,
+  "Not Reported": 4999,
+  "Seat Surrendered": 1662,
+  "Seat Cancelled": 7
+ },
+ "round2_fresh": 7279,
+ "round2_upgraded": 2392,
+ "last_rank_with_seat": 96446,
+ "groups": {
+  "Government college": 10121,
+  "Deemed university": 3662
+ },
+ "degrees": {
+  "MD/MS": 13596,
+  "Diploma": 185,
+  "Direct 6-year": 2
+ },
+ "open_seats_by_candidate_category": {
+  "General": 7103,
+  "EWS": 631,
+  "OBC": 3263,
+  "SC": 126,
+  "ST": 16
+ },
+ "candidate_categories": {
+  "General": 7105,
+  "EWS": 645,
+  "OBC": 3666,
+  "SC": 1643,
+  "ST": 724
+ },
+ "seat_categories": {
+  "Open": 11139,
+  "OBC": 405,
+  "EWS": 14,
+  "SC": 1517,
+  "ST": 708
+ },
+ "pwd_candidates": 111,
+ "institutes": 246,
+ "states_unidentified": 17,
+ "top100_specialty": {
+  "General Medicine": 46,
+  "Radiology": 29,
+  "Dermatology": 7,
+  "General Surgery": 5,
+  "Paediatrics": 5,
+  "Orthopaedics": 1,
+  "Ophthalmology": 1
+ },
+ "top1000_specialty": {
+  "General Medicine": 280,
+  "Radiology": 200,
+  "Paediatrics": 85,
+  "Dermatology": 62,
+  "General Surgery": 60,
+  "Obstetrics & Gynaecology": 35,
+  "Orthopaedics": 32,
+  "Ophthalmology": 4,
+  "ENT": 1,
+  "Microbiology": 1,
+  "Psychiatry": 1,
+  "Respiratory Medicine": 1,
+  "Radiation Oncology": 1,
+  "Nuclear Medicine": 1
+ }
+}

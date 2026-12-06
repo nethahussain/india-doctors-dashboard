@@ -1,0 +1,6 @@
+candidate_category,seats,on_Open_seat,on_EWS_seat,on_OBC_seat,on_SC_seat,on_ST_seat
+General,8620,8620,0,0,0,0
+EWS,1704,575,1129,0,0,0
+OBC,7085,3636,0,3449,0,0
+SC,2050,159,0,0,1891,0
+ST,909,21,0,0,0,888
