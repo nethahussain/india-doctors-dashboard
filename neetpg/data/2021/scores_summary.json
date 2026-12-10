@@ -1,0 +1,16 @@
+{
+ "year": 2021,
+ "max_score": 800,
+ "sat": 166249,
+ "absent": 11034,
+ "withheld": 0,
+ "registered": 177283,
+ "with_result": 166249,
+ "scores_published": true,
+ "published": "28 September 2021",
+ "top_score": 714,
+ "lowest_score": -31,
+ "median_score": 302,
+ "mean_score": 314.0,
+ "below_zero": 15
+}

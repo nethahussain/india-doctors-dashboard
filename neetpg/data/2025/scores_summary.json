@@ -1,0 +1,16 @@
+{
+ "year": 2025,
+ "max_score": 800,
+ "sat": 230114,
+ "absent": 12379,
+ "withheld": 18,
+ "registered": 242493,
+ "with_result": 230096,
+ "scores_published": true,
+ "published": "19 August 2025",
+ "top_score": 707,
+ "lowest_score": -40,
+ "median_score": 276.0,
+ "mean_score": 295.8,
+ "below_zero": 95
+}

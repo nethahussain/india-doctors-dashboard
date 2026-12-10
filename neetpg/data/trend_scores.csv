@@ -1,0 +1,5 @@
+year,max_score,registered,sat,absent,withheld,scores_published,top_score,median_score,mean_score,below_zero
+2021,800,177283,166249,11034,0,true,714,302,314.0,15
+2024,,,216085,,8,false,,,,
+2025,800,242493,230114,12379,18,true,707,276.0,295.8,95
+2026,720,273096,265960,7136,1,true,641,262,274.4,194

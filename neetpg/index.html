@@ -94,6 +94,8 @@ td.num, th.num { text-align: right; }
 .yearbar { position: sticky; top: 0; z-index: 10; background: var(--bg); padding: 12px 0; margin: -12px 0; border-bottom: 1px solid var(--line);
   display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; }
 .yearbar .seg { flex-wrap: wrap; }
+.pick .lbl { color: var(--muted); font-size: var(--cap); }
+.score-seg button { min-width: 52px; font-variant-numeric: tabular-nums; }
 .yearbar .seg button { min-width: 52px; font-variant-numeric: tabular-nums; }
 table.heat td.h { color: #0b0b0b; }
 table.heat td.h.deep { color: #fff; }
@@ -148,22 +150,27 @@ table.data td.name { text-align: left; white-space: normal; min-width: 220px; }
   </section>
 
   <section>
-    <h2>Behind the ranks: the 2026 exam scores</h2>
+    <h2>Behind the ranks: the exam scores</h2>
+    <p class="say" id="score-trend-say"></p>
+    <div class="tablewrap" id="score-table"></div>
+    <p class="note">From the results published by the National Board of Examinations in Medical Sciences (NBEMS), which list every candidate's score and rank. The full lists for 2022 and 2023 are no longer linked from the NBEMS website, and for 2024 NBEMS published percentiles instead of scores. The 2024 list leaves out candidates who were absent. The exam was marked out of 800 until 2025 and out of 720 in 2026, so raw scores are not comparable across those years.</p>
+    <div class="pick"><span class="lbl">Exam year</span><div class="seg score-seg" role="group" aria-label="Exam year for the score charts"></div></div>
     <p class="say" id="score-say"></p>
     <div class="chart" id="score-hist"></div>
-    <p class="note">Total NEET-PG 2026 score out of 720 for every candidate who sat the exam, in steps of 10 marks. Wrong answers cost marks, so some scores are below zero. Point at or tap a bar for the number of candidates and the ranks they hold. From the result published by the National Board of Examinations in Medical Sciences (NBEMS); scores are available for 2026 only.</p>
+    <p class="note">Total score of every candidate who sat the exam, in steps of 10 marks. Wrong answers cost marks, so some scores are below zero. Point at or tap a bar for the number of candidates and the ranks they hold.</p>
   </section>
 
   <section>
-    <h2>The scores that took each specialty in 2026</h2>
+    <h2>The scores that took each specialty</h2>
     <p class="say" id="score-spec-say"></p>
+    <div class="pick"><span class="lbl">Exam year</span><div class="seg score-seg" role="group" aria-label="Exam year for the score charts"></div></div>
     <ul class="legend" aria-label="Legend">
       <li><span class="sw" style="background: var(--chart-muted); height: 2px; vertical-align: 3px"></span>Highest to lowest score given a seat</li>
       <li><span class="sw" style="background: var(--s1)"></span>Middle half of scores</li>
       <li><span class="sw" style="background: var(--bg); border: 2px solid var(--fg); border-radius: 50%"></span>Median score</li>
     </ul>
     <div class="chart" id="score-spec"></div>
-    <p class="note">The ranks behind each specialty's Open-category All India Quota seats in government colleges after round 2 of the 2026 counselling (MD and MS; specialties with at least 20 such seats), turned into NEET-PG 2026 scores out of 720 using the NBEMS result. Reserved-category seats, deemed universities and DNB hospitals fill at lower scores and are left out.</p>
+    <p class="note">The ranks behind each specialty's Open-category All India Quota seats in government colleges after round 2 of that year's counselling (MD and MS; specialties with at least 20 such seats), turned into exam scores using the NBEMS result for the same year. Reserved-category seats, deemed universities and DNB hospitals fill at lower scores and are left out.</p>
   </section>
 
   <div class="yearbar" id="yearbar">
@@ -248,7 +255,7 @@ table.data td.name { text-align: left; white-space: normal; min-width: 220px; }
       <summary>About the data</summary>
       <ul>
         <li>Source: the Medical Counselling Committee (MCC) of the Directorate General of Health Services, which runs All India Quota counselling for postgraduate medical seats. For each counselling from 2020 to 2026, its round-1 allotment list and its final round-2 result were downloaded from the archive on mcc.nic.in in December 2026. The round-2 result repeats each candidate's round-1 seat and says whether they joined it. For 2020 the round-2 result came as three lists (All India Quota, deemed universities and central universities), which were combined.</li>
-        <li>Exam scores: the result of NEET-PG 2026 published by the National Board of Examinations in Medical Sciences (NBEMS) on 23 September 2026, which lists every registered candidate's application number, roll number, total score out of 720 and rank. Of 273,096 registered candidates, 7,136 were absent and one result was withheld. Only the scores and ranks were kept; the page shows how many candidates had each score and the ranks those scores carried. A specialty's scores are the scores at the ranks that took its seats in the MCC lists.</li>
+        <li>Exam scores: the results of NEET-PG 2021, 2024, 2025 and 2026 published by the National Board of Examinations in Medical Sciences (NBEMS), which list every candidate's roll number (and from 2024 the application number) with their total score and rank; for 2024 the list gives percentiles instead of scores. The 2021, 2024 and 2025 lists are the Google Drive files linked from NBEMS's result notices; the 2026 list is on natboard.edu.in. NBEMS no longer links full lists for 2022 and 2023, and its 2020 notices no longer open. Only the scores, ranks and percentiles were kept; the page shows how many candidates had each score and the ranks those scores carried. A specialty's scores are the scores at the ranks that took its seats in the MCC lists for the counselling of the same year.</li>
         <li>The years are the names MCC gives each counselling. Because of the pandemic and court cases, some ran late: the 2021 counselling took place in early 2022, and the 2022 counselling later that year.</li>
         <li>MCC's online archive starts with the 2020 counselling. The lists for 2017 to 2019, the first years of NEET-PG, are no longer on its website.</li>
         <li>The lists give each candidate's All India Rank, roll number, category and allotted seat. No names are published. The roll numbers were dropped when the lists were read, and only totals are shown here.</li>
@@ -262,7 +269,7 @@ table.data td.name { text-align: left; white-space: normal; min-width: 220px; }
   </section>
 
   <footer class="foot">
-    <span>Source: <a href="https://mcc.nic.in/archive-pg/">Medical Counselling Committee, PG Medical Counselling 2020 to 2026</a>, rounds 1 and 2, downloaded December 2026. Scores: <a href="https://natboard.edu.in/parinam/neetpg/index">NBEMS, Result of NEET-PG 2026</a>.</span>
+    <span>Source: <a href="https://mcc.nic.in/archive-pg/">Medical Counselling Committee, PG Medical Counselling 2020 to 2026</a>, rounds 1 and 2, downloaded December 2026. Scores: <a href="https://natboard.edu.in/deptnotice">NBEMS, results of NEET-PG 2021, 2024, 2025</a> and <a href="https://natboard.edu.in/parinam/neetpg/index">2026</a>.</span>
     <span>See also the dashboards of <a href="../">doctors</a>, <a href="../dentists/">dentists</a> and <a href="../vets/">veterinarians</a> on India's registers.</span>
     <span>Visits are counted with <a href="https://www.goatcounter.com/">GoatCounter</a>, which sets no cookies and keeps no personal data.</span>
     <span>Created by Netha Hussain. Coding done with Claude Opus 5.5.</span>
@@ -654,7 +661,9 @@ function yrTop() {
     ' between ' + a.year + ' and ' + b.year + (moves.some((d) => d.b < d.a - 0.02) ? ', while ' + list(moves.filter((d) => d.b < d.a - 0.02).reverse().map((d) => d.c + ' fell from ' + pct(d.a) + ' to ' + pct(d.b))) : '') + '.';
 }
 // ---- NEET-PG 2026 scores (NBEMS result): SC.rows has one row per score with its first and last rank
-let SC = null;
+let SC = null, SCY = 2026, TS = null;
+const SCORE_YEARS = [2021, 2025, 2026], scCache = new Map();
+const med0 = (v) => Math.round(v);
 function scoreAt(rank) {
   const i = Math.max(0, d3.bisectRight(SC.firsts, rank) - 1);
   return SC.byRank[i].score;
@@ -666,22 +675,22 @@ function scoreHist() {
     .map(([b, v]) => ({ b, ...v })).sort((a, b) => a.b - b.b);
   const S = SC.sum, W = Math.max(300, el.clientWidth), H = W < 520 ? 220 : 270;
   const m = { t: 24, r: 12, b: 30, l: 52 };
-  const x = d3.scaleLinear().domain([bins[0].b, 650]).range([m.l, W - m.r]);
+  const x = d3.scaleLinear().domain([bins[0].b, Math.min(S.max_score, Math.ceil((S.top_score + 10) / 50) * 50)]).range([m.l, W - m.r]);
   const y = d3.scaleLinear().domain([0, d3.max(bins, (d) => d.n)]).nice().range([H - m.b, m.t]);
   const peak = bins.reduce((a, b) => (b.n > a.n ? b : a));
   const svg = d3.select(el).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img')
-    .attr('aria-label', 'Histogram of NEET-PG ' + S.year + ' scores out of 720 in steps of 10 marks. Most candidates scored between 100 and 450; the most common band was ' + peak.b + ' to ' + (peak.b + 9) + ', and the median was ' + S.median_score + '.');
+    .attr('aria-label', 'Histogram of NEET-PG ' + S.year + ' scores out of ' + S.max_score + ' in steps of 10 marks. The most common band was ' + peak.b + ' to ' + (peak.b + 9) + ', and the median was ' + med0(S.median_score) + '.');
   svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(4).tickFormat(fmt).tickSize(-(W - m.l - m.r))).call((g) => g.select('.domain').remove());
-  svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).tickValues(W < 520 ? [0, 200, 400, 600] : [0, 100, 200, 300, 400, 500, 600]).tickSize(0).tickPadding(8))
+  svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).tickValues((W < 520 ? [0, 200, 400, 600] : [0, 100, 200, 300, 400, 500, 600, 700]).filter((t) => t <= x.domain()[1])).tickSize(0).tickPadding(8))
     .call((g) => g.select('.domain').style('stroke', 'var(--axis)'));
   svg.append('text').attr('x', m.l).attr('y', 12).text('Candidates');
   svg.append('text').attr('x', W - m.r).attr('y', H - 2).attr('text-anchor', 'end').text('Score →');
   const bw = x(10) - x(0);
   svg.append('g').selectAll('rect').data(bins).join('rect').attr('x', (d) => x(d.b) + (bw > 4 ? 1 : 0)).attr('width', Math.max(1, bw - (bw > 4 ? 2 : 0)))
     .attr('y', (d) => y(d.n)).attr('height', (d) => y(0) - y(d.n)).attr('rx', 2).style('fill', 'var(--s1)');
-  const mx = x(S.median_score);
+  const mx = x(med0(S.median_score));
   svg.append('line').attr('x1', mx).attr('x2', mx).attr('y1', m.t - 4).attr('y2', H - m.b).style('stroke', 'var(--fg)').style('stroke-width', 1.5).style('stroke-dasharray', '4 3');
-  svg.append('text').attr('class', 'val').attr('x', mx + 5).attr('y', m.t + 4).text('Median ' + S.median_score);
+  svg.append('text').attr('class', 'val').attr('x', mx + 5).attr('y', m.t + 4).text('Median ' + med0(S.median_score));
   const tip = d3.select(el).append('div').attr('class', 'tip').attr('hidden', '');
   svg.append('g').selectAll('rect').data(bins).join('rect').attr('x', (d) => x(d.b)).attr('width', bw).attr('y', m.t).attr('height', H - m.b - m.t).attr('fill', 'transparent')
     .on('pointerenter pointermove', function (ev, d) {
@@ -690,9 +699,9 @@ function scoreHist() {
     })
     .on('pointerleave', (ev) => { if (ev.pointerType !== 'touch') tip.attr('hidden', ''); });
   const at = (s) => SC.rows.find((r) => r.score === s);
-  const mid = at(S.median_score), r1000 = scoreAt(1000), hi = at(r1000), last = SC.seats.last_rank_with_seat;
-  document.getElementById('score-say').textContent = fmt(S.scored) + ' candidates sat NEET-PG ' + S.year + '; ' + fmt(S.absent) + ' of the ' + fmt(S.registered) + ' who registered did not turn up. ' +
-    'The top score was ' + S.top_score + ' out of 720, and half scored ' + S.median_score + ' or more. ' + fmt(S.below_zero) + ' scored below zero. ' +
+  const mid = at(med0(S.median_score)), r1000 = scoreAt(1000), hi = at(r1000), last = SC.seats.last_rank_with_seat;
+  document.getElementById('score-say').textContent = fmt(S.sat) + ' candidates sat NEET-PG ' + S.year + '; ' + fmt(S.absent) + ' of the ' + fmt(S.registered) + ' who registered did not turn up. ' +
+    'The top score was ' + S.top_score + ' out of ' + S.max_score + ', and half scored ' + med0(S.median_score) + ' or more. ' + (S.below_zero ? fmt(S.below_zero) + ' scored below zero. ' : '') +
     'Because so many candidates bunch in the middle, a single mark there is worth about ' + fmt(Math.round(mid.candidates / 50) * 50) + ' places in rank, against about ' + fmt(Math.round(hi.candidates / 10) * 10) + ' near the top 1,000, who scored ' + r1000 + ' or more. ' +
     'Only ' + fmt(SC.seats.seats_after_round2) + ' candidates held an All India Quota seat after round 2; the lowest rank with one was ' + fmt(last) + ', a score of ' + scoreAt(last) + '.';
 }
@@ -708,13 +717,13 @@ function scoreSpec() {
   probe.remove();
   const m = { t: 8, r: 16, b: 30, l: Math.min(Math.ceil(lw) + 12, Math.round(W * 0.4)) };
   const H = m.t + m.b + rowH * rows.length;
-  const x = d3.scaleLinear().domain([Math.floor(d3.min(rows, (r) => r.last) / 50) * 50, 650]).range([m.l, W - m.r]);
+  const x = d3.scaleLinear().domain([Math.floor(d3.min(rows, (r) => r.last) / 50) * 50, Math.min(SC.sum.max_score, Math.ceil((d3.max(rows, (r) => r.best) + 10) / 50) * 50)]).range([m.l, W - m.r]);
   const y = d3.scaleBand().domain(rows.map((r) => r.s)).range([m.t, H - m.b]).paddingInner(0.3);
   const svg = d3.select(el).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img')
-    .attr('aria-label', 'For each specialty, the range of NEET-PG 2026 scores that took Open government seats, sorted by median score. ' +
+    .attr('aria-label', 'For each specialty, the range of NEET-PG ' + SCY + ' scores that took Open government seats, sorted by median score. ' +
       list(rows.slice(0, 3).map((r) => r.s + ' (median ' + r.med + ')')) + ' needed the highest scores.');
   svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(W < 520 ? 4 : 8).tickSize(-(H - m.b - m.t))).call((g) => g.select('.domain').remove());
-  svg.append('text').attr('x', W - m.r).attr('y', H - 2).attr('text-anchor', 'end').text('Score out of 720 →');
+  svg.append('text').attr('x', W - m.r).attr('y', H - 2).attr('text-anchor', 'end').text('Score out of ' + SC.sum.max_score + ' →');
   svg.append('g').selectAll('text').data(rows).join('text').attr('x', m.l - 8).attr('y', (r) => y(r.s) + y.bandwidth() / 2).attr('dy', '0.32em').attr('text-anchor', 'end').text((r) => r.s)
     .each(function (r) { let t = r.s; while (t.length > 4 && this.getComputedTextLength() > m.l - 10) { t = t.slice(0, -1); this.textContent = t.trimEnd() + '…'; } });
   const g = svg.append('g');
@@ -728,17 +737,47 @@ function scoreSpec() {
   svg.append('g').selectAll('rect').data(rows).join('rect').attr('x', 0).attr('width', W)
     .attr('y', (r) => y(r.s) - (y.step() - y.bandwidth()) / 2).attr('height', y.step()).attr('fill', 'transparent')
     .on('pointerenter pointermove', function (ev, r) {
-      fillTip(tip, r.s + ', 2026', [{ text: 'Open government seats', value: fmt(r.n) }, { text: 'Highest score', value: r.best }, { text: 'Median score', value: r.med + ' (rank ' + fmt(r.rank) + ')' },
+      fillTip(tip, r.s + ', ' + SCY, [{ text: 'Open government seats', value: fmt(r.n) }, { text: 'Highest score', value: r.best }, { text: 'Median score', value: r.med + ' (rank ' + fmt(r.rank) + ')' },
         { text: 'Middle half', value: r.lo + '–' + r.hi }, { text: 'Lowest score', value: r.last }]);
       tipAt(tip, el, ev);
     })
     .on('pointerleave', (ev) => { if (ev.pointerType !== 'touch') tip.attr('hidden', ''); });
   const first = rows.slice(0, 3), end = rows.slice(-3).reverse(), low = rows.reduce((a, b) => (b.last < a.last ? b : a));
-  document.getElementById('score-spec-say').textContent = 'Half of the Open government seats in ' + first[0].s + ' went to candidates scoring ' + first[0].med + ' or more out of 720; ' +
+  document.getElementById('score-spec-say').textContent = 'Half of the Open government seats in ' + first[0].s + ' went to candidates scoring ' + first[0].med + ' or more out of ' + SC.sum.max_score + ' in ' + SCY + '; ' +
     'the median was ' + list(first.slice(1).map((r) => r.med + ' in ' + r.s)) + '. At the other end, it was ' + list(end.slice().reverse().map((r) => r.med + ' in ' + r.s)) + ', ' +
     (first[0].med - end[0].med) + ' marks below ' + first[0].s + '. The lowest score on an Open government MD or MS seat after round 2 was ' + low.last + ', in ' + low.s + '.';
 }
-function drawScores() { if (!SC) return; scoreHist(); scoreSpec(); }
+function scoreTable() {
+  const t = d3.select('#score-table').html('').append('table').attr('class', 'data');
+  t.append('thead').append('tr').selectAll('th').data(['Exam', 'Registered', 'Sat the exam', 'Absent', 'Marked out of', 'Top score', 'Median score']).join('th').text((d) => d);
+  const n = (v) => (v == null || v === '' ? '–' : fmt(v));
+  t.append('tbody').selectAll('tr').data(TS).join('tr').html('')
+    .call((tr) => tr.selectAll('td').data((r) => ['NEET-PG ' + r.year, n(r.registered), n(r.sat), n(r.absent), r.scores_published ? r.max_score : 'Percentiles only',
+      r.scores_published ? r.top_score : '–', r.scores_published ? med0(r.median_score) : '–']).join('td').text((d) => d));
+  const a = TS[0], b = TS[TS.length - 1], sc = TS.filter((r) => r.scores_published);
+  const share = (r) => pct(r.median_score / r.max_score);
+  document.getElementById('score-trend-say').textContent = 'Full lists of every candidate’s result are still available from NBEMS for ' + list(TS.map((r) => String(r.year))) + '. ' +
+    'The number sitting the exam rose from ' + fmt(a.sat) + ' in ' + a.year + ' to ' + fmt(b.sat) + ' in ' + b.year + '. ' +
+    'The median candidate scores little more than a third of the maximum: ' + list(sc.map((r) => med0(r.median_score) + ' of ' + r.max_score + ' (' + share(r) + ') in ' + r.year)) + ', and the top score has never passed ' + fmt(d3.max(sc, (r) => r.top_score)) + '.';
+}
+function scoreButtons() {
+  d3.selectAll('.score-seg').selectAll('button').data(SCORE_YEARS).join('button').attr('type', 'button').text((y) => y)
+    .attr('aria-pressed', (y) => String(y === SCY))
+    .on('click', (ev, y) => { if (y !== SCY) loadScores(y); });
+}
+function loadScores(y) {
+  SCY = y; scoreButtons();
+  const go = (d) => { if (y === SCY) { SC = d; drawScores(); } };
+  if (scCache.has(y)) return go(scCache.get(y));
+  Promise.all([d3.csv('data/' + y + '/scores.csv', d3.autoType), d3.json('data/' + y + '/scores_summary.json'), d3.csv('data/' + y + '/specialty.csv', d3.autoType), d3.json('data/' + y + '/summary.json')])
+    .then(([rows, sum, spec, seats]) => {
+      const byRank = rows.slice().sort((a, b) => a.first_rank - b.first_rank);
+      const d = { rows, sum, spec, seats, byRank, firsts: byRank.map((r) => r.first_rank) };
+      scCache.set(y, d); go(d);
+    })
+    .catch((e) => { console.error(e); document.getElementById('score-say').textContent = 'The ' + y + ' score data could not be loaded.'; });
+}
+function drawScores() { if (TS) scoreTable(); if (!SC) return; scoreHist(); scoreSpec(); }
 
 function drawTrends() { if (!T) return; lede(); yrSeats(); yrSpec(); yrTop(); }
 
@@ -776,13 +815,9 @@ Promise.all([d3.csv('data/trend_year.csv', d3.autoType), d3.csv('data/trend_spec
     drawTrends(); loadYear(YEAR);
   })
   .catch((e) => { console.error(e); document.getElementById('lede').textContent = 'The data could not be loaded.'; });
-Promise.all([d3.csv('data/2026/scores.csv', d3.autoType), d3.json('data/2026/scores_summary.json'), d3.csv('data/2026/specialty.csv', d3.autoType), d3.json('data/2026/summary.json')])
-  .then(([rows, sum, spec, seats]) => {
-    const byRank = rows.slice().sort((a, b) => a.first_rank - b.first_rank);
-    SC = { rows, sum, spec, seats, byRank, firsts: byRank.map((r) => r.first_rank) };
-    drawScores();
-  })
-  .catch((e) => { console.error(e); document.getElementById('score-say').textContent = 'The score data could not be loaded.'; });
+d3.csv('data/trend_scores.csv', d3.autoType).then((rows) => { TS = rows; drawScores(); })
+  .catch((e) => { console.error(e); document.getElementById('score-trend-say').textContent = 'The score data could not be loaded.'; });
+loadScores(SCY);
 let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { drawTrends(); drawScores(); drawAll(); }, 150); });
 </script>
 <script data-goatcounter="https://nethahussain.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
