@@ -1,0 +1,16 @@
+{
+ "year": 2023,
+ "max_score": 800,
+ "sat": 200517,
+ "absent": 8381,
+ "withheld": 0,
+ "registered": 208898,
+ "with_result": 200517,
+ "scores_published": true,
+ "published": "14 March 2023",
+ "top_score": 725,
+ "lowest_score": -40,
+ "median_score": 291,
+ "mean_score": 307.3,
+ "below_zero": 13
+}
