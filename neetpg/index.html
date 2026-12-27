@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NEET-PG Seat Allotment</title>
-<meta name="description" content="Who got which postgraduate medical seat in the NEET-PG All India Quota counselling, 2020 to 2026: the ranks that filled each specialty year by year, government, deemed and DNB seats, states, institutes and reserved categories.">
+<title>NEET-PG Seats and Chances</title>
+<meta name="description" content="Who got which postgraduate medical seat in the NEET-PG All India Quota counselling, 2020 to 2026: what a score or rank could get, the ranks that filled each specialty year by year, government, deemed and DNB seats, states, institutes and reserved categories.">
 <style>
 :root {
   color-scheme: light;
@@ -97,6 +97,19 @@ td.num, th.num { text-align: right; }
 .pick .lbl { color: var(--muted); font-size: var(--cap); }
 .score-seg button { min-width: 52px; font-variant-numeric: tabular-nums; }
 .yearbar .seg button { min-width: 52px; font-variant-numeric: tabular-nums; }
+#ch-form { gap: 12px 16px; align-items: flex-end; }
+#ch-form .f { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.pick input { font: inherit; font-variant-numeric: tabular-nums; color: var(--fg); background: var(--panel); border: 1px solid var(--border); border-radius: var(--r); padding: 6px 10px; min-height: 40px; width: 120px; }
+.pick input:focus-visible { outline: 2px solid var(--fg); outline-offset: 1px; }
+.keys { margin: 0; display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px 12px; font-size: var(--cap); line-height: 1.5; max-width: 76ch; }
+.keys dt { font-weight: 600; } .keys dd { margin: 0; color: var(--muted); }
+#ch-table td:nth-child(2), #ch-table th:nth-child(2) { text-align: left; white-space: nowrap; }
+#ch-table td.h, #ch-table td.x, #ch-table th.y { text-align: center; min-width: 52px; }
+#ch-table td.x { color: var(--muted); }
+#ch-table td.late { box-shadow: inset 0 0 0 1px var(--axis); color: var(--fg); }
+#ch-table td.o-strong, #ch-table td.o-good { font-weight: 600; } #ch-table td.o-none { color: var(--muted); }
+#ch-table th:first-child, #ch-table td:first-child { position: sticky; left: 0; background: var(--bg); min-width: 128px; white-space: normal; }
+#later-table td:nth-child(2n) { white-space: nowrap; }
 table.heat td.h { color: #0b0b0b; }
 table.heat td.h.deep { color: #fff; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) table.heat td.h { color: #f0efec; } :root:not([data-theme="light"]) table.heat td.h.deep { color: #0b0b0b; } }
@@ -117,7 +130,31 @@ table.data td.name { text-align: left; white-space: normal; min-width: 220px; }
     <p class="lede" id="lede">Loading…</p>
   </header>
 
-  <p class="warn" role="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg><span><b>All India Quota only, after round 2 of each year's counselling.</b> These are the seats the Medical Counselling Committee allots: half of the seats in government medical colleges, all seats in central and deemed universities, and, from 2021, DNB seats in hospitals. The other half of government seats are filled by each state's own counselling, and AIIMS, PGIMER and JIPMER admit through a separate exam (INI-CET), so neither appears here. Every year is shown as it stood after round 2, so the years compare like with like; later rounds filled more seats. The 2026 counselling is still under way.</span></p>
+  <p class="warn" role="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg><span><b>All India Quota only.</b> These are the seats the Medical Counselling Committee allots: half of the seats in government medical colleges, all seats in central and deemed universities, and, from 2021, DNB seats in hospitals. The other half of government seats are filled by each state's own counselling, and AIIMS, PGIMER and JIPMER admit through a separate exam (INI-CET), so neither appears here. Unless a chart says otherwise, every year is shown as it stood after round 2, so the years compare like with like. The later rounds have <a href="#later">their own section</a>. The 2026 counselling is still under way: its round 3 had not been held by 27 December 2026.</span></p>
+
+  <section id="chances">
+    <h2>What could your score get you?</h2>
+    <p class="say">Enter a NEET-PG score or rank to see which specialties went to candidates in the same position in earlier counsellings. What you type stays in your browser.</p>
+    <div class="pick" id="ch-form">
+      <div class="f"><label for="ch-mode">I know my</label><select id="ch-mode"><option value="score">Score</option><option value="rank">All India Rank</option></select></div>
+      <div class="f"><label for="ch-val" id="ch-val-l">Score</label><input id="ch-val" type="number" inputmode="numeric" value="450"></div>
+      <div class="f"><label for="ch-year">Exam</label><select id="ch-year"></select></div>
+      <div class="f"><label for="ch-cat">Category</label><select id="ch-cat"><option value="General">General</option><option value="EWS">EWS</option><option value="OBC">OBC (non-creamy layer)</option><option value="SC">SC</option><option value="ST">ST</option></select></div>
+      <div class="f"><label for="ch-kind">Seats</label><select id="ch-kind"><option value="gov">Government college, MD or MS</option><option value="dnb">DNB in a hospital</option><option value="dnbdip">DNB diploma</option><option value="deemed">Deemed university, paid seats</option></select></div>
+    </div>
+    <p class="say" id="ch-pos" aria-live="polite"></p>
+    <p class="say" id="ch-say"></p>
+    <div class="tablewrap" id="ch-table"></div>
+    <dl class="keys">
+      <dt>Year columns</dt><dd>The share of that specialty's seats, as held after round 2, that went to candidates ranked at or below your position. 60% means six in ten seats were still open when your turn came. "Later" means only round 3 or the stray rounds reached you; a dash means no round did. The later rounds of 2026 have not been held yet.</dd>
+      <dt>Strong</dt><dd>At least half of the seats, in each of the last three counsellings.</dd>
+      <dt>Good</dt><dd>At least a tenth of the seats, in each of the last three.</dd>
+      <dt>Possible</dt><dd>Some seats, in at least one of the last three.</dd>
+      <dt>Later rounds</dt><dd>None by round 2, but some in later rounds.</dd>
+      <dt>Unlikely</dt><dd>None in any round of the last three so far.</dd>
+    </dl>
+    <p class="note">This describes the past; it is not a prediction or a promise. Your position is your rank divided by the number who sat that exam, so years with more candidates compare fairly. It covers All India Quota seats only: your own state's quota is a separate counselling with its own ranks. Reserved-category candidates are shown Open seats plus those of their category. Seats for persons with disabilities, NRI and minority seats, and quotas internal to a university are left out. An open seat may be in any college or state, and paid seats can cost many lakhs a year. Combinations with fewer than 5 seats are left out. Super-speciality courses (DM and MCh) have their own exam, NEET-SS, and are not covered.</p>
+  </section>
 
   <section>
     <h2>Year by year</h2>
@@ -137,8 +174,23 @@ table.data td.name { text-align: left; white-space: normal; min-width: 220px; }
       <li><span class="sw" style="background: var(--bg); border: 2px solid var(--fg); border-radius: 50%"></span>Median rank</li>
     </ul>
     <div class="chart" id="yr-spec"></div>
+    <div class="pick"><span class="lbl">Table shows</span><div class="seg" id="yr-unit" role="group" aria-label="What the table shows"></div></div>
     <div class="tablewrap" id="yr-table"></div>
-    <p class="note">All India Rank of the candidates holding Open-category All India Quota seats in government colleges after round 2, MD and MS courses. The table gives the median rank for specialties with at least 20 such seats in every year; the stronger the shading, the higher the ranks that filled it. Ranks are not exactly comparable from year to year, because the number of candidates taking the exam changes.</p>
+    <p class="note">All India Rank of the candidates holding Open-category All India Quota seats in government colleges after round 2, MD and MS courses. The table gives the median rank for specialties with at least 20 such seats in every year; the stronger the shading, the higher the ranks that filled it. More candidates sit the exam each year, so a rank is worth more in 2026 than the same rank was in 2020; the share of candidates allows for that.</p>
+  </section>
+
+  <section id="demand">
+    <h2>Compare demand for specialties between two years</h2>
+    <p class="say" id="dem-say"></p>
+    <div class="pick">
+      <label for="dem-a">From</label><select id="dem-a"></select>
+      <label for="dem-b">to</label><select id="dem-b"></select>
+      <div class="seg" id="dem-kind" role="group" aria-label="Seats to compare"></div>
+      <div class="seg" id="dem-sort" role="group" aria-label="Order of the list"></div>
+    </div>
+    <ul class="legend" id="dem-legend" aria-label="Legend"></ul>
+    <div class="chart" id="dem-chart"></div>
+    <p class="note" id="dem-note"></p>
   </section>
 
   <section>
@@ -147,6 +199,33 @@ table.data td.name { text-align: left; white-space: normal; min-width: 220px; }
     <ul class="legend" id="yr-top-legend" aria-label="Legend"></ul>
     <div class="chart" id="yr-top"></div>
     <p class="note">Specialty of the All India Quota seat held after round 2 by candidates ranked 1 to 1,000. The number on the right is how many of them took an All India Quota seat; the others took state-quota seats or joined institutes outside this counselling.</p>
+  </section>
+
+  <section id="later">
+    <h2>After round 2: the later rounds</h2>
+    <p class="say" id="later-say"></p>
+    <div class="tablewrap" id="later-table"></div>
+    <p class="note" id="later-note"></p>
+  </section>
+
+  <section>
+    <h2>Where each specialty closed</h2>
+    <div class="pick"><span class="lbl">Counselling</span><div class="seg" id="close-seg" role="group" aria-label="Counselling year for the closing ranks"></div></div>
+    <p class="say" id="close-say"></p>
+    <ul class="legend" aria-label="Legend">
+      <li><svg width="12" height="12" aria-hidden="true" style="vertical-align: -2px; margin-right: 6px"><circle cx="6" cy="6" r="4.5" style="fill: var(--bg); stroke: var(--fg); stroke-width: 2"/></svg>By round 2</li>
+      <li><svg width="12" height="12" aria-hidden="true" style="vertical-align: -2px; margin-right: 6px"><circle cx="6" cy="6" r="5" style="fill: var(--s1)"/></svg><span id="close-r3">Round 3</span></li>
+      <li><svg width="12" height="12" aria-hidden="true" style="vertical-align: -2px; margin-right: 6px"><path d="M6 0.5 11.5 6 6 11.5 0.5 6Z" style="fill: var(--s2)"/></svg>Stray and special rounds</li>
+    </ul>
+    <div class="chart" id="close-chart"></div>
+    <p class="note">The last All India Rank given an Open-category All India Quota seat in a government college, MD and MS, in each stage; specialties with at least 20 such seats after round 2. A closing rank is a single candidate, often at one less sought-after college, so it swings from year to year more than the median does. Ranks are on a logarithmic scale.</p>
+  </section>
+
+  <section>
+    <h2>The seats left for last</h2>
+    <p class="say" id="left-say"></p>
+    <div class="chart" id="left-chart"></div>
+    <p class="note">Seats of every type allotted in the stray and special rounds, for every 100 held after round 2, in the counselling chosen above; specialties with at least 100 seats. A seat allotted twice, because the first candidate did not join, counts twice.</p>
   </section>
 
   <section>
@@ -259,7 +338,10 @@ table.data td.name { text-align: left; white-space: normal; min-width: 220px; }
         <li>The years are the names MCC gives each counselling. Because of the pandemic and court cases, some ran late: the 2021 counselling took place in early 2022, and the 2022 counselling later that year.</li>
         <li>MCC's online archive starts with the 2020 counselling. The lists for 2017 to 2019, the first years of NEET-PG, are no longer on its website.</li>
         <li>The lists give each candidate's All India Rank, roll number, category and allotted seat. No names are published. The roll numbers were dropped when the lists were read, and only totals are shown here.</li>
-        <li>"Seat after round 2" is the round-2 seat for candidates allotted, upgraded or retained in round 2, and otherwise the round-1 seat for those who joined it and did not get a new one. It does not yet show who actually joined their round-2 seat.</li>
+        <li>"Seat after round 2" is the round-2 seat for candidates allotted, upgraded or retained in round 2, and otherwise the round-1 seat for those who joined it and did not get a new one. It does not show who actually joined their round-2 seat.</li>
+        <li>Later rounds: MCC's final results for round 3 (called the mop-up round until 2022), the stray vacancy round and the special rounds of 2021, 2023 and 2024, from the same archive. Only seats newly allotted in a round are counted, including moves up from an earlier seat, not seats kept from before. "Had joined" for 2023 to 2025 is counted from the reporting status in the round-3 result, and for 2021 from MCC's list of candidates admitted by round 2. As a check, MCC's lists of candidates admitted by round 3 hold 91% as many people as the allotment lists give a seat after round 3, in both 2024 and 2025; the rest did not join.</li>
+        <li>The score tool turns a score into a rank with the NBEMS result of that exam, divides the rank by the number who sat it (160,888 in 2020, from the NBEMS announcement, up to 265,960 in 2026), and looks up the same position in each year's allotments. Shares are read from every tenth of the way down each group of seats, so they are accurate to a few percentage points.</li>
+        <li>Qualifying percentiles are from the notices of MCC and NBEMS: 14 July 2020, 12 March 2022, 17 October 2022, 20 September 2023, 4 January and 5 March 2025, and 13 January 2026.</li>
         <li>Specialties group MD, MS, DNB and diploma courses of the same subject (for example MD General Medicine, DNB General Medicine). The four direct six-year courses (cardiothoracic surgery, neurosurgery, paediatric surgery and plastic surgery) are DNB courses in hospitals.</li>
         <li>States come from the institute's PIN code or address; a few institutes listed without either were placed by their town.</li>
         <li>Populations: projections for 1 July 2026 from the Report of the Technical Group on Population Projections (National Commission on Population, 2020).</li>
@@ -269,10 +351,10 @@ table.data td.name { text-align: left; white-space: normal; min-width: 220px; }
   </section>
 
   <footer class="foot">
-    <span>Source: <a href="https://mcc.nic.in/archive-pg/">Medical Counselling Committee, PG Medical Counselling 2020 to 2026</a>, rounds 1 and 2, downloaded December 2026. Scores: <a href="https://natboard.edu.in/deptnotice">NBEMS, results of NEET-PG 2021 to 2025</a> (2022 and 2023 from reposted copies) and <a href="https://natboard.edu.in/parinam/neetpg/index">2026</a>.</span>
+    <span>Source: <a href="https://mcc.nic.in/archive-pg/">Medical Counselling Committee, PG Medical Counselling 2020 to 2026</a>, all rounds held by then, downloaded December 2026. Scores: <a href="https://natboard.edu.in/deptnotice">NBEMS, results of NEET-PG 2021 to 2025</a> (2022 and 2023 from reposted copies) and <a href="https://natboard.edu.in/parinam/neetpg/index">2026</a>.</span>
     <span>See also the dashboards of <a href="../">doctors</a>, <a href="../dentists/">dentists</a> and <a href="../vets/">veterinarians</a> on India's registers.</span>
     <span>Visits are counted with <a href="https://www.goatcounter.com/">GoatCounter</a>, which sets no cookies and keeps no personal data.</span>
-    <span>Created by Netha Hussain. Coding done with Claude Opus 5.5.</span>
+    <span>Created by Netha Hussain. Coding done with Claude Opus 5.5 and 5.6.</span>
   </footer>
 </main>
 
@@ -628,13 +710,16 @@ function yrTable() {
   const med = (s, y) => T.spec.find((r) => r.specialty === s && r.year === y)?.gov_open_median;
   const rows = every.map((s) => ({ s, v: YEARS.map((y) => med(s, y)) })).sort((a, b) => a.v[a.v.length - 1] - b.v[b.v.length - 1]);
   const shade = d3.scaleLog().domain([500, 100000]).range([5, 1]).clamp(true);
+  const share = UNIT === 'share';
+  d3.select('#yr-unit').selectAll('button').data([['rank', 'Median rank'], ['share', 'Share of candidates']]).join('button').attr('type', 'button').text((d) => d[1])
+    .attr('aria-pressed', (d) => String(d[0] === UNIT)).on('click', (ev, d) => { UNIT = d[0]; yrTable(); });
   const t = d3.select('#yr-table').html('').append('table').attr('class', 'data heat');
-  t.append('thead').append('tr').selectAll('th').data(['Median rank', ...YEARS]).join('th').text((d) => d);
+  t.append('thead').append('tr').selectAll('th').data([share ? 'Median, top % of candidates' : 'Median rank', ...YEARS]).join('th').text((d) => d);
   t.append('tbody').selectAll('tr').data(rows).join('tr').html('')
     .call((tr) => tr.selectAll('td').data((r) => [r.s, ...r.v]).join('td')
       .attr('class', (d, i) => (i ? 'h' + (Math.round(shade(d)) >= 4 ? ' deep' : '') : null))
       .style('background', (d, i) => (i ? 'var(--seq-' + Math.round(shade(d)) + ')' : null))
-      .text((d, i) => (i ? fmt(d) : d)));
+      .text((d, i) => (i ? (share ? topPct(d / satIn(YEARS[i - 1])) : fmt(d)) : d)));
   // the sentence: is the order stable, which moved furthest, and which now fill with higher ranks than in the first year
   const top3 = YEARS.map((y) => T.spec.filter((r) => r.year === y && r.gov_open_seats >= 20).sort((a, b) => a.gov_open_median - b.gov_open_median).slice(0, 3).map((r) => r.specialty).sort().join('|'));
   const stable = top3.every((t) => t === top3[0]);
@@ -781,7 +866,257 @@ function loadScores(y) {
 }
 function drawScores() { if (TS) scoreTable(); if (!SC) return; scoreHist(); scoreSpec(); }
 
-function drawTrends() { if (!T) return; lede(); yrSeats(); yrSpec(); yrTop(); }
+// ---- what could my score get: CH is chances.csv, scTab the score tables of each exam
+let CH = null, UNIT = 'rank';
+const scTab = new Map();
+const satIn = (y) => T.year.find((r) => r.year === y).sat_exam;
+const topPct = (f) => { const v = f * 100; return (v < 1 ? v.toFixed(2) : v < 10 ? v.toFixed(1) : Math.round(v)) + '%'; };
+const CH_YEARS = [2021, 2022, 2023, 2024, 2025, 2026], CH_LAST = [2024, 2025, 2026];
+const Q = d3.range(11).map((i) => 'q' + i * 10);
+// share of a group of seats that went to ranks at or after R, read off its deciles
+function shareAfter(c, R) {
+  if (R <= c.q0) return 1;
+  if (R > c.q100) return 0;
+  for (let i = 1; i <= 10; i++) {
+    const a = c[Q[i - 1]], b = c[Q[i]];
+    if (R <= b) return 1 - (i - 1 + (b > a ? (R - a) / (b - a) : 0)) / 10;
+  }
+  return 0;
+}
+const chCells = (y, stage, spec) => (CH.get(y + '|' + stage + '|' + spec) || []);
+function chPick(cells) { const k = val('ch-kind'), c = val('ch-cat'); return cells.filter((r) => r.kind === k && (r.cat === 'Open' || r.cat === c)); }
+const val = (id) => document.getElementById(id).value;
+const mixShare = (cells, R) => d3.sum(cells, (c) => c.seats * shareAfter(c, R)) / d3.sum(cells, (c) => c.seats);
+// the furthest rank at which at least a share p of the seats was still open
+function rankFor(cells, p) {
+  let lo = 1, hi = d3.max(cells, (c) => c.q100);
+  while (hi - lo > 1) { const m = Math.floor((lo + hi) / 2); if (mixShare(cells, m) >= p) lo = m; else hi = m; }
+  return lo;
+}
+function rankToScore(y, rank) {
+  const t = scTab.get(y); if (!t) return null;
+  return t.byRank[Math.max(0, d3.bisectRight(t.firsts, rank) - 1)].score;
+}
+function scoreToRank(y, score) {
+  const t = scTab.get(y), hit = t.byRank.find((r) => r.score <= score); // byRank runs from the top score down
+  if (!hit) return t.byRank[t.byRank.length - 1].last_rank;
+  return hit.score === score ? Math.round((hit.first_rank + hit.last_rank) / 2) : hit.first_rank;
+}
+const OUT = { strong: 'Strong', good: 'Good', possible: 'Possible', later: 'Later rounds', none: 'Unlikely' };
+function chances() {
+  if (!CH || !T || !TS) return;
+  const pos = document.getElementById('ch-pos'), say = document.getElementById('ch-say'), box = d3.select('#ch-table');
+  const stop = (t) => { pos.textContent = t; say.textContent = ''; box.html(''); };
+  const y = +val('ch-year'), mode = val('ch-mode'), raw = val('ch-val').trim(), v = Number(raw), info = TS.find((r) => r.year === y), sat = satIn(y);
+  document.getElementById('ch-val-l').textContent = mode === 'score' ? 'Score' + (info.max_score ? ' out of ' + info.max_score : '') : 'All India Rank';
+  if (mode === 'score' && !info.scores_published) return stop('NBEMS did not publish scores for NEET-PG ' + y + '. Choose “All India Rank” instead.');
+  if (raw === '' || !Number.isInteger(v)) return stop('Enter a whole number.');
+  if (mode === 'score' && (v > info.max_score || v < -200)) return stop('NEET-PG ' + y + ' was marked out of ' + info.max_score + '.');
+  if (mode === 'rank' && (v < 1 || v > sat)) return stop('Ranks in NEET-PG ' + y + ' run from 1 to ' + fmt(sat) + '.');
+  const rank = mode === 'score' ? scoreToRank(y, v) : v, f = rank / sat, cat = val('ch-cat');
+  const eq = [...scTab.keys()].sort().filter((k) => k !== y).map((k) => rankToScore(k, f * satIn(k)) + ' in ' + k);
+  const low = cat === 'General' || cat === 'EWS' ? 50 : 40, ahead = (1 - f) * 100;
+  pos.textContent = (mode === 'score' ? 'A score of ' + v + ' in NEET-PG ' + y + ' was about rank ' + fmt(rank) + '. That is ahead' : 'Rank ' + fmt(rank) + ' in NEET-PG ' + y + (scTab.has(y) ? ' was a score of about ' + rankToScore(y, rank) + '. That is' : ' was') + ' ahead') +
+    ' of ' + (ahead > 99.9 ? 'more than 99.9' : ahead >= 99 ? (Math.floor(ahead * 10) / 10).toFixed(1) : Math.floor(ahead)) + '% of the ' + fmt(sat) + ' who sat the exam. The same position took a score of about ' + list(eq) + '. ' +
+    (ahead < low ? 'That is below the ' + low + 'th percentile, the usual cut-off for this category, so you would not have qualified for rounds 1 and 2. The cut-off was lowered before the later rounds in every counselling from 2020 to 2025, but that is not certain in advance.' : '');
+  const specs = [...new Set([...CH.values()].flat().map((r) => r.specialty))];
+  const rows = [];
+  for (const s of specs) {
+    const cells = CH_YEARS.map((k) => {
+      const a = chPick(chCells(k, 'r2', s)), b = chPick(chCells(k, 'later', s)), R = f * satIn(k), n = d3.sum(a, (c) => c.seats);
+      return { y: k, n, sh: n ? mixShare(a, R) : null, later: b.some((c) => c.q100 >= R), a };
+    });
+    const lastN = cells.filter((c) => CH_LAST.includes(c.y));
+    if (lastN.some((c) => c.n < 10)) continue;
+    const sh = lastN.map((c) => c.sh);
+    const o = d3.min(sh) >= 0.5 ? 'strong' : d3.min(sh) >= 0.1 ? 'good' : d3.max(sh) > 0 ? 'possible' : lastN.some((c) => c.later) ? 'later' : 'none';
+    // the position that would have met each test in all three years, as a score (or rank) in the exam chosen
+    const need = (p) => { const ff = d3.min(lastN, (c) => rankFor(c.a, p) / satIn(c.y)), rk = Math.max(1, Math.floor(ff * sat)); return { ff, t: scTab.has(y) && mode === 'score' ? fmt(rankToScore(y, rk)) : fmt(rk) }; };
+    rows.push({ s, cells, o, good: need(0.1), strong: need(0.5) });
+  }
+  rows.sort((a, b) => a.strong.ff - b.strong.ff);
+  const of = (o) => rows.filter((r) => r.o === o).map((r) => r.s);
+  const some = (a, tail) => (a.length > 6 ? (tail ? a.slice(-6) : a.slice(0, 6)).join(', ') + ' and ' + (a.length - 6) + ' more' : list(a));
+  const g = { gov: 'Open government seats', dnb: 'DNB seats', dnbdip: 'DNB diploma seats', deemed: 'paid seats in deemed universities' }[val('ch-kind')];
+  const parts = [];
+  if (of('strong').length) parts.push('strong for ' + some(of('strong')));
+  if (of('good').length) parts.push('good for ' + some(of('good')));
+  if (of('possible').length) parts.push('possible for ' + some(of('possible')));
+  if (of('later').length) parts.push('within reach only in later rounds for ' + some(of('later'), true));
+  say.textContent = !rows.length ? 'There are too few seats of this kind to say.' : parts.length ? 'From the last three counsellings, this position is ' + parts.join('; ') + '. The table lists the most sought-after specialty first.'
+    : 'No specialty reached this position in any round of the last three counsellings for these seats. Try another kind of seat, and look at your state’s own counselling.';
+  const unit = mode === 'score' && scTab.has(y) ? 'Score' : 'Rank';
+  const t = box.html('').append('table').attr('class', 'data heat');
+  t.append('thead').append('tr').selectAll('th').data(['Specialty', 'Outlook', ...CH_YEARS, unit + ' for “good”', unit + ' for “strong”']).join('th').attr('class', (d) => (typeof d === 'number' ? 'y' : null)).text((d) => d);
+  const tr = t.append('tbody').selectAll('tr').data(rows).join('tr');
+  tr.append('td').text((r) => r.s);
+  tr.append('td').attr('class', (r) => 'o-' + r.o).text((r) => OUT[r.o]);
+  tr.each(function (r) {
+    const me = d3.select(this);
+    for (const c of r.cells) {
+      const td = me.append('td');
+      if (c.sh == null) td.attr('class', 'x').text('').attr('title', c.y + ': fewer than 5 seats');
+      else if (c.sh > 0) {
+        const k = 1 + d3.bisectRight([0.1, 0.25, 0.5, 0.75], c.sh);
+        td.attr('class', 'h' + (k >= 4 ? ' deep' : '')).style('background', 'var(--seq-' + k + ')').text(c.sh < 0.02 ? '<2%' : Math.round(c.sh * 100) + '%').attr('title', c.y + ': ' + (c.sh < 0.02 ? 'a few' : 'about ' + fmt(Math.max(1, Math.round(c.sh * c.n)))) + ' of ' + fmt(c.n) + ' seats');
+      } else td.attr('class', c.later ? 'x late' : 'x').text(c.later ? 'Later' : '–').attr('title', c.y + (c.later ? ': only in later rounds' : ': none of ' + fmt(c.n) + ' seats'));
+    }
+  });
+  tr.append('td').text((r) => r.good.t);
+  tr.append('td').text((r) => r.strong.t);
+}
+function chSetup() {
+  d3.select('#ch-year').selectAll('option').data([2026, 2025, 2024, 2023, 2022, 2021]).join('option').attr('value', (d) => d).text((d) => 'NEET-PG ' + d);
+  for (const id of ['ch-val', 'ch-year', 'ch-cat', 'ch-kind']) document.getElementById(id).addEventListener('input', chances);
+  document.getElementById('ch-mode').addEventListener('input', () => {
+    // carry the position over when switching between score and rank
+    const y = +val('ch-year'), v = Number(val('ch-val')), el = document.getElementById('ch-val');
+    if (scTab.has(y) && val('ch-val') !== '') el.value = val('ch-mode') === 'rank' ? scoreToRank(y, v) : rankToScore(y, v);
+    chances();
+  });
+  Promise.all([d3.csv('data/chances.csv', d3.autoType), ...SCORE_YEARS.map((y) => d3.csv('data/' + y + '/scores.csv', d3.autoType).then((rows) => {
+    const byRank = rows.slice().sort((a, b) => a.first_rank - b.first_rank);
+    scTab.set(y, { byRank, firsts: byRank.map((r) => r.first_rank) });
+  }))]).then(([rows]) => { CH = d3.group(rows.filter((r) => CH_YEARS.includes(r.year)), (r) => r.year + '|' + r.stage + '|' + r.specialty); chances(); })
+    .catch((e) => { console.error(e); document.getElementById('ch-pos').textContent = 'The data for this tool could not be loaded.'; });
+}
+
+// ---- demand for each specialty in two years, as the share of candidates ranked above its median seat-holder
+let DA = 2021, DB = 2026, DK = 'gov', DS = 'demand';
+const segButtons = (id, items, cur, on) => d3.select(id).selectAll('button').data(items).join('button').attr('type', 'button').text((d) => d[1])
+  .attr('aria-pressed', (d) => String(d[0] === cur)).on('click', (ev, d) => { if (d[0] !== cur) on(d[0]); });
+function demand() {
+  if (!T) return;
+  for (const [id, cur, set] of [['dem-a', DA, (v) => { DA = v; }], ['dem-b', DB, (v) => { DB = v; }]]) {
+    d3.select('#' + id).on('change', function () { set(+this.value); demand(); }).selectAll('option').data(YEARS).join('option').attr('value', (d) => d).text((d) => d);
+    d3.select('#' + id).property('value', cur);
+  }
+  segButtons('#dem-kind', [['gov', 'Open government seats'], ['all', 'All seats']], DK, (v) => { DK = v; demand(); });
+  segButtons('#dem-sort', [['demand', 'Most sought-after first'], ['change', 'Biggest change first']], DS, (v) => { DS = v; demand(); });
+  const med = DK === 'gov' ? 'gov_open_median' : 'all_median', n = DK === 'gov' ? 'gov_open_seats' : 'seats';
+  const at = (y) => new Map(T.spec.filter((r) => r.year === y && r[n] >= 10).map((r) => [r.specialty, r]));
+  const A = at(DA), B = at(DB);
+  let rows = [...B.keys()].filter((s) => A.has(s)).map((s) => ({ s, a: A.get(s)[med] / satIn(DA), b: B.get(s)[med] / satIn(DB), ra: A.get(s)[med], rb: B.get(s)[med], na: A.get(s)[n], nb: B.get(s)[n] }));
+  rows.slice().sort((p, q) => p.a - q.a).forEach((r, i) => { r.pa = i + 1; });
+  rows.slice().sort((p, q) => p.b - q.b).forEach((r, i) => { r.pb = i + 1; });
+  rows.forEach((r) => { r.k = r.b / r.a; r.dir = r.k < 0.9 ? 'up' : r.k > 1 / 0.9 ? 'down' : 'same'; });
+  rows.sort(DS === 'demand' ? (p, q) => p.b - q.b : (p, q) => Math.abs(Math.log(q.k)) - Math.abs(Math.log(p.k)));
+  const COL = { up: 'var(--s1)', down: 'var(--s2)', same: 'var(--chart-muted)' };
+  const say = document.getElementById('dem-say'), el = document.getElementById('dem-chart');
+  el.replaceChildren();
+  if (DA === DB) { say.textContent = 'Pick two different years to compare.'; d3.select('#dem-legend').html(''); return; }
+  legend('#dem-legend', [{ label: 'Went to higher ranks in ' + DB, color: COL.up }, { label: 'Went to lower ranks', color: COL.down }, { label: 'Changed by less than a tenth', color: COL.same }]);
+  d3.select('#dem-legend').append('li').text('Hollow: ' + DA + ', filled: ' + DB);
+  const W = Math.max(300, el.clientWidth), rowH = 26, narrow = W < 520;
+  const probe = d3.select(el).append('svg').attr('width', 0).attr('height', 0);
+  let lw = 0;
+  for (const r of rows) lw = Math.max(lw, probe.append('text').text(r.s).node().getComputedTextLength());
+  probe.remove();
+  const m = { t: 8, r: narrow ? 112 : 124, b: 30, l: Math.min(Math.ceil(lw) + 12, Math.round(W * 0.36)) }, H = m.t + m.b + rowH * rows.length;
+  const x = d3.scaleLog().domain([d3.min(rows, (r) => Math.min(r.a, r.b)) * 0.8, Math.min(1, d3.max(rows, (r) => Math.max(r.a, r.b)) * 1.15)]).range([m.l, W - m.r]);
+  const y = d3.scaleBand().domain(rows.map((r) => r.s)).range([m.t, H - m.b]).paddingInner(0.3);
+  const svg = d3.select(el).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img')
+    .attr('aria-label', 'For each specialty, how high the median seat-holder ranked in ' + DA + ' and ' + DB + ', as a share of all candidates.');
+  svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).tickValues((narrow ? [0.001, 0.01, 0.1, 0.5] : [0.001, 0.003, 0.01, 0.03, 0.1, 0.3, 0.6]).filter((t) => t >= x.domain()[0] && t <= x.domain()[1]))
+    .tickFormat((t) => +(t * 100).toFixed(1) + '%').tickSize(-(H - m.b - m.t))).call((g) => g.select('.domain').remove());
+  svg.append('text').attr('x', W - m.r).attr('y', H - 2).attr('text-anchor', 'end').text(narrow ? 'Top % →' : 'Median seat-holder, top % of candidates →');
+  svg.append('g').selectAll('text').data(rows).join('text').attr('x', m.l - 8).attr('y', (r) => y(r.s) + y.bandwidth() / 2).attr('dy', '0.32em').attr('text-anchor', 'end').text((r) => r.s)
+    .each(function (r) { let t = r.s; while (t.length > 4 && this.getComputedTextLength() > m.l - 10) { t = t.slice(0, -1); this.textContent = t.trimEnd() + '…'; } });
+  const g = svg.append('g');
+  for (const r of rows) {
+    const cy = y(r.s) + y.bandwidth() / 2, c = COL[r.dir];
+    g.append('line').attr('x1', x(r.a)).attr('x2', x(r.b)).attr('y1', cy).attr('y2', cy).style('stroke', c).style('stroke-width', 2);
+    g.append('circle').attr('cx', x(r.a)).attr('cy', cy).attr('r', 4).style('fill', 'var(--bg)').style('stroke', c).style('stroke-width', 2);
+    g.append('circle').attr('cx', x(r.b)).attr('cy', cy).attr('r', 5).style('fill', c);
+    g.append('text').attr('class', 'val').attr('x', W - m.r + 10).attr('y', cy).attr('dy', '0.32em').text(topPct(r.a) + ' → ' + topPct(r.b));
+  }
+  const tip = d3.select(el).append('div').attr('class', 'tip').attr('hidden', '');
+  svg.append('g').selectAll('rect').data(rows).join('rect').attr('x', 0).attr('width', W).attr('y', (r) => y(r.s) - (y.step() - y.bandwidth()) / 2).attr('height', y.step()).attr('fill', 'transparent')
+    .on('pointerenter pointermove', function (ev, r) {
+      fillTip(tip, r.s, [{ text: DA + ' median', value: 'rank ' + fmt(r.ra) + ', top ' + topPct(r.a) }, { text: DB + ' median', value: 'rank ' + fmt(r.rb) + ', top ' + topPct(r.b) },
+        { text: 'Place in the order', value: r.pa + ' → ' + r.pb + ' of ' + rows.length }, { text: 'Seats', value: fmt(r.na) + ' → ' + fmt(r.nb) }]);
+      tipAt(tip, el, ev);
+    })
+    .on('pointerleave', (ev) => { if (ev.pointerType !== 'touch') tip.attr('hidden', ''); });
+  const mv = (d) => rows.filter((r) => r.dir === d).sort((p, q) => Math.abs(Math.log(q.k)) - Math.abs(Math.log(p.k)));
+  const up = mv('up'), down = mv('down'), one = (r) => r.s + ' (top ' + topPct(r.a) + ' to ' + topPct(r.b) + '; ' + fmt(r.na) + ' seats to ' + fmt(r.nb) + ')', top = rows.slice().sort((p, q) => p.b - q.b)[0];
+  say.textContent = 'The higher the candidates who took a specialty ranked, the more sought after it is. In ' + DB + ' that was ' + top.s + ': half its seats went to the top ' + topPct(top.b) + ' of everyone who sat the exam. ' +
+    'Between ' + DA + ' and ' + DB + ', ' + (up.length ? 'the typical candidate ranked clearly higher in ' + list(up.slice(0, 3).map(one)) : 'no specialty clearly moved to higher-ranked candidates') + ', ' +
+    (down.length ? 'and lower in ' + list(down.slice(0, 3).map(one)) : 'and none clearly moved to lower-ranked ones') + '.' +
+    (down.slice(0, 3).some((r) => r.nb > r.na * 1.2) ? ' Where seats grew a lot, a lower median can simply mean there was room for more people, not that fewer wanted it.' : '');
+  document.getElementById('dem-note').textContent = 'The median rank of the candidates holding each specialty’s seats after round 2, as a share of all who sat that year’s exam; specialties with at least 10 seats in both years. ' +
+    (DK === 'gov' ? 'Open-category All India Quota seats in government colleges, MD and MS. ' : 'All seats in this counselling, including DNB seats and paid seats in deemed universities. This adds the direct six-year courses in neurosurgery, cardiothoracic, plastic and paediatric surgery. ') +
+    (Math.min(DA, DB) === 2020 && Math.max(DA, DB) > 2020 ? (DK === 'gov' ? 'From 2021 more than a third of these seats were reserved for OBC and EWS candidates, so Open seats went to higher ranks than in 2020 for that reason alone. ' : 'DNB seats joined only in 2021, so 2020 is not a like-for-like comparison. ') : '') +
+    'Point at or tap a row for its ranks and seat numbers. The scale is logarithmic.';
+}
+
+// ---- rounds after round 2
+let LT = null, CL = null, CY = 2025;
+const n0 = (v) => (v == null || v === '' ? '–' : fmt(v));
+function laterTable() {
+  const cut = (v, base) => (v === base ? 'Not lowered' : v + (v % 10 === 1 && v !== 11 ? 'st' : v % 10 === 2 && v !== 12 ? 'nd' : v % 10 === 3 && v !== 13 ? 'rd' : 'th'));
+  const t = d3.select('#later-table').html('').append('table').attr('class', 'data');
+  t.append('thead').append('tr').selectAll('th').data(['Counselling', 'Held after round 2', 'Had joined by then', 'Round 3 or mop-up', 'Stray and special', 'Last rank by round 2', 'Last rank of all', 'Cut-off, General', 'Cut-off, SC/ST/OBC']).join('th').text((d) => d);
+  t.append('tbody').selectAll('tr').data(LT).join('tr').html('')
+    .call((tr) => tr.selectAll('td').data((r) => [r.year, fmt(r.held_r2), n0(r.joined_r2), r.year === 2026 ? 'Not yet held' : n0(r.allotted_r3), r.year === 2026 ? 'Not yet held' : n0(r.allotted_stray),
+      fmt(r.last_r2), n0(r.last_rank), cut(r.cut_general, 50), cut(r.cut_reserved, 40)]).join('td').text((d) => d));
+  const b = LT.find((r) => r.year === 2025), c = LT.find((r) => r.year === 2024);
+  document.getElementById('later-say').textContent = 'Round 2 is far from the end. In 2025 only ' + fmt(b.joined_r2) + ' of the ' + fmt(b.held_r2) + ' candidates with a seat after round 2 had joined one. Round 3 then allotted ' + fmt(b.allotted_r3) +
+    ' seats and the stray round ' + fmt(b.allotted_stray) + ', reaching down to rank ' + fmt(b.last_rank) + ' of the ' + fmt(satIn(2025)) + ' who sat the exam. By the end of the 2024 counselling, colleges had admitted ' + fmt(c.admitted) + ' candidates. ' +
+    'To fill seats, the health ministry lowered the qualifying percentile before the later rounds in every counselling from 2020 to 2025.';
+  document.getElementById('later-note').textContent = 'From MCC’s final results for each round, its lists of admitted candidates and its notices. Seats allotted include candidates moving up from a seat they already had, and some of those allotted never joined. ' +
+    'Until 2022 round 3 was called the mop-up round. In 2020 it covered only deemed and central universities, because unfilled All India Quota seats went back to the states; in 2021 a special round of 141 seats came before it. ' +
+    'The lists for 2020 and 2022 do not say who had joined by round 2. The cut-off is the lowest percentile allowed to take part by the last round; it starts at the 50th for General and EWS candidates and the 40th for SC, ST and OBC. ' +
+    'Round 3 of 2026 had been put back when these lists were downloaded on 27 December 2026, and MCC said on 3 December that no reduction in the cut-off had been decided.';
+}
+function closeChart() {
+  segButtons('#close-seg', [2021, 2022, 2023, 2024, 2025].map((y) => [y, y]), CY, (v) => { CY = v; closeChart(); });
+  document.getElementById('close-r3').textContent = CY < 2023 ? 'Mop-up round' : 'Round 3';
+  const el = document.getElementById('close-chart'); el.replaceChildren();
+  const num = (v) => (v === '' || v == null ? null : v);
+  const rows = CL.filter((r) => r.year === CY && r.open_r2 >= 20).map((r) => ({ s: r.specialty, a: num(r.last_r2), b: num(r.last_r3), c: num(r.last_stray), n3: r.allotted_r3, ns: r.allotted_stray, n2: r.seats_r2 }))
+    .map((r) => ({ ...r, end: Math.max(r.a, r.b || 0, r.c || 0) })).sort((p, q) => p.a - q.a);
+  const W = Math.max(300, el.clientWidth), rowH = 26;
+  const probe = d3.select(el).append('svg').attr('width', 0).attr('height', 0);
+  let lw = 0;
+  for (const r of rows) lw = Math.max(lw, probe.append('text').text(r.s).node().getComputedTextLength());
+  probe.remove();
+  const m = { t: 8, r: 16, b: 30, l: Math.min(Math.ceil(lw) + 12, Math.round(W * 0.4)) }, H = m.t + m.b + rowH * rows.length;
+  const x = d3.scaleLog().domain([1000, 250000]).range([m.l, W - m.r]).clamp(true), y = d3.scaleBand().domain(rows.map((r) => r.s)).range([m.t, H - m.b]).paddingInner(0.3);
+  const svg = d3.select(el).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img').attr('aria-label', 'For each specialty, the last rank given an Open government seat by round 2, in round 3 and in the stray rounds of the ' + CY + ' counselling.');
+  svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).tickValues(W < 520 ? [1000, 10000, 100000] : [1000, 3000, 10000, 30000, 100000]).tickFormat(fmt).tickSize(-(H - m.b - m.t))).call((g) => g.select('.domain').remove());
+  svg.append('text').attr('x', W - m.r).attr('y', H - 2).attr('text-anchor', 'end').text('Last rank →');
+  svg.append('g').selectAll('text').data(rows).join('text').attr('x', m.l - 8).attr('y', (r) => y(r.s) + y.bandwidth() / 2).attr('dy', '0.32em').attr('text-anchor', 'end').text((r) => r.s)
+    .each(function (r) { let t = r.s; while (t.length > 4 && this.getComputedTextLength() > m.l - 10) { t = t.slice(0, -1); this.textContent = t.trimEnd() + '…'; } });
+  const g = svg.append('g');
+  for (const r of rows) {
+    const cy = y(r.s) + y.bandwidth() / 2, v = [r.a, r.b, r.c].filter((d) => d != null);
+    g.append('line').attr('x1', x(d3.min(v))).attr('x2', x(d3.max(v))).attr('y1', cy).attr('y2', cy).style('stroke', 'var(--chart-muted)').style('stroke-width', 2);
+    if (r.b != null) g.append('circle').attr('cx', x(r.b)).attr('cy', cy).attr('r', 5).style('fill', 'var(--s1)').style('stroke', 'var(--bg)');
+    if (r.c != null) g.append('path').attr('d', 'M0,-6 6,0 0,6 -6,0Z').attr('transform', `translate(${x(r.c)},${cy})`).style('fill', 'var(--s2)').style('stroke', 'var(--bg)');
+    g.append('circle').attr('cx', x(r.a)).attr('cy', cy).attr('r', 4.5).style('fill', 'var(--bg)').style('stroke', 'var(--fg)').style('stroke-width', 2);
+  }
+  const tip = d3.select(el).append('div').attr('class', 'tip').attr('hidden', '');
+  svg.append('g').selectAll('rect').data(rows).join('rect').attr('x', 0).attr('width', W).attr('y', (r) => y(r.s) - (y.step() - y.bandwidth()) / 2).attr('height', y.step()).attr('fill', 'transparent')
+    .on('pointerenter pointermove', function (ev, r) {
+      fillTip(tip, r.s + ', ' + CY, [{ text: 'Last rank by round 2', value: fmt(r.a) }, { text: CY < 2023 ? 'Last rank in the mop-up round' : 'Last rank in round 3', value: n0(r.b) }, { text: 'Last rank in stray rounds', value: n0(r.c) },
+        { text: 'Seats of all types allotted after round 2', value: fmt(r.n3 + r.ns) }]);
+      tipAt(tip, el, ev);
+    })
+    .on('pointerleave', (ev) => { if (ev.pointerType !== 'touch') tip.attr('hidden', ''); });
+  const far = rows.slice().sort((p, q) => q.end / q.a - p.end / p.a), one = (r) => r.s + ' (' + fmt(r.a) + ' to ' + fmt(r.end) + ')', still = rows.filter((r) => r.end <= r.a * 1.1);
+  document.getElementById('close-say').textContent = 'Waiting for later rounds opened up lower ranks in ' + rows.filter((r) => r.end > r.a).length + ' of ' + rows.length + ' specialties in ' + CY + '. The last rank moved furthest in ' + list(far.slice(0, 3).map(one)) + '.' +
+    (still.length ? ' It moved by a tenth or less in ' + list(still.map((r) => r.s)) + '.' : '');
+  const left = CL.filter((r) => r.year === CY && r.seats_r2 >= 100).map((r) => ({ label: r.specialty, total: r.allotted_stray / r.seats_r2 * 100, n: r.allotted_stray, d: r.seats_r2 })).sort((p, q) => q.total - p.total);
+  hbars(document.getElementById('left-chart'), left.map((r) => ({ ...r, parts: { v: r.total }, tip: [{ text: 'Allotted in stray and special rounds', value: fmt(r.n) }, { text: 'Held after round 2', value: fmt(r.d) }] })),
+    { series: [{ key: 'v', color: 'var(--s1)' }], fmt: (v) => String(Math.round(v)), aria: 'Bars of seats allotted in the stray rounds for every 100 held after round 2, by specialty.' });
+  const lo = left.slice(-3).reverse();
+  document.getElementById('left-say').textContent = 'The stray rounds hand out what nobody has taken. In ' + CY + ' they allotted ' + Math.round(left[0].total) + ' seats in ' + left[0].label + ' for every 100 held after round 2, ' +
+    list(left.slice(1, 3).map((r) => Math.round(r.total) + ' in ' + r.label)) + '. At the other end were ' + list(lo.map((r) => r.label + ' (' + Math.round(r.total) + ')')) + '.';
+}
+function drawLater() { if (!LT || !CL || !T) return; laterTable(); closeChart(); }
+
+function drawTrends() { if (!T) return; lede(); yrSeats(); yrSpec(); yrTop(); demand(); drawLater(); chances(); }
 
 function yearButtons() {
   d3.select('#year-seg').selectAll('button').data(YEARS).join('button').attr('type', 'button').text((y) => y)
@@ -817,9 +1152,12 @@ Promise.all([d3.csv('data/trend_year.csv', d3.autoType), d3.csv('data/trend_spec
     drawTrends(); loadYear(YEAR);
   })
   .catch((e) => { console.error(e); document.getElementById('lede').textContent = 'The data could not be loaded.'; });
-d3.csv('data/trend_scores.csv', d3.autoType).then((rows) => { TS = rows; drawScores(); })
+d3.csv('data/trend_scores.csv', d3.autoType).then((rows) => { TS = rows; drawScores(); chances(); })
   .catch((e) => { console.error(e); document.getElementById('score-trend-say').textContent = 'The score data could not be loaded.'; });
 loadScores(SCY);
+chSetup();
+Promise.all([d3.csv('data/trend_later.csv', d3.autoType), d3.csv('data/closing_ranks.csv', d3.autoType)]).then(([a, b]) => { LT = a; CL = b; drawLater(); })
+  .catch((e) => { console.error(e); document.getElementById('later-say').textContent = 'The data on later rounds could not be loaded.'; });
 let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { drawTrends(); drawScores(); drawAll(); }, 150); });
 </script>
 <script data-goatcounter="https://nethahussain.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
